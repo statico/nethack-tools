@@ -160,6 +160,16 @@ def wikitext(raw):
     return txt
 
 
+# Every level's video on the wiki is from this one series (EXPECTED_YOUTUBE
+# pins the ids), so the credit is a constant rather than scraped.
+VIDEO = {
+    "author": "Larry Fluckiger",
+    "series": "Concise Nethack",
+    "channel": "https://www.youtube.com/@larryfluckiger9189",
+    "note": "Linked from the NetHackWiki level pages. Embedded here with credit; "
+            "all rights remain with the author.",
+}
+
 YT_RE = re.compile(r"(?:youtu\.be/|youtube\.com/watch\?v=)([A-Za-z0-9_-]{11})")
 
 
@@ -330,6 +340,9 @@ def main():
                 "youtube": youtube_id(txt),
                 "map": parsed["map"],
                 "notes": make_notes(txt),
+                "video_title": f"{VIDEO['series']}: Sokoban {lid}",
+                "video_author": VIDEO["author"],
+                "video_author_url": VIDEO["channel"],
                 "_boulders": parsed["boulders"],
                 "_traps": parsed["traps"],
                 "_wiki_counts": wiki_counts(txt),
@@ -418,6 +431,11 @@ def main():
             "generated": datetime.date.today().isoformat(),
         },
         "levels": levels,
+        "credits": {
+            "videos": VIDEO,
+            "maps": {"source": "NetHack dat/soko*.lua", "holder": "NetHack DevTeam"},
+            "notes": {"source": "NetHackWiki level pages", "license": "CC BY-SA 3.0"},
+        },
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:

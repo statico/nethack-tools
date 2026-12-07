@@ -169,6 +169,64 @@ def find_literal(branch, literal, prefer_file=None, near_line=None):
     return None  # ambiguous across files with no hint from the other branch; stay unverified
 
 
+# The commits scripts/messages-verification.json was verified against. Its file:line
+# citations are only true there; reanchor() carries them forward to BRANCHES.
+SIDECAR_COMMITS = {
+    "3.7": "b63ec1faa7ed7589c5d3f2dc19c154ab6e13f800",
+    "5.0": "a8a13bed810de3e1c55efeb8b16463844aa280c9",
+}
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", re.M)
+
+
+def _hunks(branch, path):
+    diff = subprocess.run(
+        ["git", "-C", NETHACK, "diff", "-U0", SIDECAR_COMMITS[branch], BRANCHES[branch],
+         "--", path], check=True, capture_output=True, text=True, errors="replace",
+    ).stdout
+    return [(int(a), int(b or 1), int(c), int(d or 1)) for a, b, c, d in HUNK_RE.findall(diff)]
+
+
+def map_line(branch, path, line):
+    """Where `line` of `path` at the sidecar commit is now, via git diff hunks. If the line
+    itself was edited, look for its old text nearby; None if it is gone."""
+    shift = 0
+    for old, olen, new, nlen in _hunks(branch, path):
+        if olen and old <= line < old + olen:
+            text = subprocess.run(
+                ["git", "-C", NETHACK, "show", f"{SIDECAR_COMMITS[branch]}:{path}"],
+                check=True, capture_output=True, text=True, errors="replace",
+            ).stdout.split("\n")[line - 1].strip()
+            src = source_tree(branch).get(path, [])
+            near = [i + 1 for i, t in enumerate(src) if text and t.strip() == text]
+            return min(near, key=lambda n: abs(n - (line + shift))) if near else None
+        if old + olen <= line if olen else old < line:
+            shift += nlen - olen
+    return line + shift
+
+
+def reanchor(entries):
+    """Carry every sidecar citation from SIDECAR_COMMITS forward to the current branch tip.
+    A cited line that was rewritten upstream is demoted to unverified rather than left
+    pointing at whatever now occupies that line number."""
+    moved, lost = 0, []
+    for e in entries:
+        for branch, info in e.get("versions", {}).items():
+            if info.get("status") != "present" or "line" not in info:
+                continue
+            n = map_line(branch, info["file"], info["line"])
+            if n is None:
+                lost.append(f"{e['id']}@{branch}")
+                e["versions"][branch] = {
+                    "status": "unverified",
+                    "note": f"cited line {info['file']}:{info['line']} was rewritten "
+                            f"upstream after verification; needs re-checking",
+                }
+            elif n != info["line"]:
+                info["line"] = n
+                moved += 1
+    return moved, lost
+
+
 def backfill_3_7(entries):
     """Resolve entries left 'unverified' for 3.7 by looking up their 5.0 call site's string
     literal in the 3.7 tree. Only ever promotes unverified -> present; a miss is left alone
@@ -520,6 +578,11 @@ def main():
     entries += new_entries
     if new_entries:
         print(f"[INFO] {len(new_entries)} 5.0-only entries added from the reverse sweep")
+
+    moved, lost = reanchor(entries)
+    print(f"[INFO] re-anchored {moved} citations whose line drifted upstream")
+    if lost:
+        print(f"[WARN] {len(lost)} cited literals no longer in the source: {lost}")
 
     print(f"[INFO] {unverified_count} entries have at least one unverified branch "
           "before the 3.7 backfill")

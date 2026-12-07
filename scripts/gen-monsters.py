@@ -1242,25 +1242,20 @@ def main():
     notes = {}
     datasets = OrderedDict()
 
-    raw_tables = {}
-    for key, (ref, table_path, macro_path) in SOURCES.items():
-        raw_tables[key] = read_source(ref, table_path)
-
-    def decomment(t):
-        return re.sub(r"\s+", " ", strip_comments(t))
-
-    same = decomment(raw_tables["3.7"]) == decomment(raw_tables["5.0"])
-    print("3.7 vs 5.0 monster table identical (comments ignored): %s\n" % same)
-    if not same:
-        print("  WARNING: tables differ; the 3.7-5.0 dataset is built from 5.0\n")
-
     built = {}
-    for key in ("3.6", "5.0"):
+    for key in ("3.6", "3.7", "5.0"):
         ref, table_path, macro_path = SOURCES[key]
         n = {}
         mons, classes, K = build(key, ref, table_path, macro_path, n)
         built[key] = (mons, classes, K, n)
         print()
+
+    # Compared parsed, not as text: 5.0 changed the debug-only DUMP_ENUMS
+    # macro in monsters.h, which never reaches the table.
+    same = built["3.7"][:2] == built["5.0"][:2]
+    print("3.7 vs 5.0 monster table data identical: %s\n" % same)
+    if not same:
+        print("  WARNING: tables differ; the 3.7-5.0 dataset is built from 5.0\n")
 
     out_key = {"3.6": "3.6", "5.0": "3.7-5.0"}
     labels = {"3.6": "NetHack 3.6", "5.0": "NetHack 3.7 / 5.0"}
@@ -1332,7 +1327,7 @@ def main():
         ("tables", OrderedDict((
             ("3.6", "src/monst.c @ origin/NetHack-3.6"),
             ("3.7-5.0", "include/monsters.h @ NetHack-5.0 "
-                        "(byte-identical to 3.7 apart from comments)"
+                        "(same table data as 3.7)"
              if same else
              "include/monsters.h @ NetHack-5.0 (3.7 differs; 5.0 shown)"),
         ))),

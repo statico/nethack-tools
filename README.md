@@ -154,10 +154,11 @@ Goals, ascension kit, and a death log, saved to `localStorage`. Nothing is uploa
 
 ## Notes from building this
 
-Things worth recording, verified against `NetHack-5.0` @ `a8a13bed8`:
+Things worth recording, verified against `NetHack-5.0` @ `0a7b30fb3`:
 
 - **3.7 and 5.0 have identical object tables.** `include/objects.h` differs between the two
-  branches only in header comments. They share one dataset here, labelled as both.
+  branches only in comments and a debug-only `DUMP_ENUMS` macro, so the generators compare
+  the *parsed* tables rather than the text. They share one dataset here, labelled as both.
 - **5.0 vs 3.6** adds amulet of guarding, amulet of flying, gold dragon scales and scale
   mail, helm of caution, shields of drain and shock resistance, silver mace, spellbook of
   chain lightning, and wand of stasis; renames `huge chunk of meat` to `enormous meatball`
@@ -174,8 +175,10 @@ Things worth recording, verified against `NetHack-5.0` @ `a8a13bed8`:
 - **Rolling-boulder traps render as floor**, not `^` — they stay hidden on a premapped
   level. Some wiki maps draw them as `^`.
 - **3.7 and 5.0 are identical in more places than expected.** Beyond the object tables, the
-  monster tables and `dat/dungeon.lua` are also byte-identical apart from comments and
-  version stamps. Each page says so rather than implying its version switch reveals a
+  monster tables parse to identical data and `dat/dungeon.lua` differs only in comments, and
+  `readobjnam()` differs only in ways that don't change what a wish produces (a renamed
+  failed-wish sentinel, a new failed-wish conduct counter, a candle macro with the same
+  value) — `gen-wish.py` rewrites exactly those back and fails on anything else. Each page says so rather than implying its version switch reveals a
   difference that isn't there.
 - **The Rogue level is defined in all three versions**, not just 3.6. It has no `.des`/`.lua`
   file because `mklev.c` generates it procedurally.
@@ -241,7 +244,10 @@ usual `rsvg` delegate isn't assumed to be installed.
 unbounded reading, not a pattern match, so that half is done by fanned-out agents and checked
 in as `scripts/messages-verification.json` rather than reproduced by the script itself.
 `gen-messages.py --extract-only` regenerates the deterministic half (`messages-raw.json`, not
-checked in); the full run merges that sidecar in.
+checked in); the full run merges that sidecar in. The sidecar's `file:line` citations are only true at the
+commits it was verified against (`SIDECAR_COMMITS`); each run carries them forward to the
+current branch tips through `git diff` hunks, and a cited line that was itself rewritten
+upstream is demoted to unverified rather than left pointing at the wrong code.
 
 ### Adding a tool
 

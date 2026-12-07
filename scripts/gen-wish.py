@@ -772,14 +772,34 @@ def main():
         # 3.7 and 5.0 must actually agree about wishing, or the shared
         # dataset is a lie
         if also:
+            # 5.0 edits that don't change what a wish produces.  Each is
+            # rewritten back to its 3.7 form before comparing; anything
+            # else that differs still fails.
+            check(re.search(r"#define candle_max_burn_time\(o\) "
+                            r"\(20L \* \(long\) objects\[\(o\)->otyp\]\.oc_cost\)",
+                            src(ref, "include/obj.h")) is not None,
+                  "candle_max_burn_time() is still 20 * oc_cost (include/obj.h)")
+            equivalent = (
+                ("&pseudoobj[pseudo_failedwish]", "&hands_obj"),
+                ("u.uconduct.failed_wishes++;", ""),   # conduct counter only
+                ("candle_max_burn_time(otmp)",
+                 "20L * (long) objects[otmp->otyp].oc_cost"),
+            )
+
+            def norm(s):
+                s = re.sub(r"\s+", " ", s)
+                for new, old in equivalent:
+                    s = s.replace(new, old)
+                return re.sub(r"\s+", " ", s)
+
             for path, fn in (("src/objnam.c", "readobjnam"),
                              ("src/mkobj.c", "mksobj_init")):
                 a = gen.strip_comments(src(also, path))
                 b = gen.strip_comments(src(ref, path))
                 fa = find_block(a, r"\n%s\(" % fn)
                 fb = find_block(b, r"\n%s\(" % fn)
-                same = re.sub(r"\s+", " ", fa) == re.sub(r"\s+", " ", fb)
-                check(same, "%s() identical in 3.7 and 5.0 (%s)" % (fn, path))
+                check(norm(fa) == norm(fb),
+                      "%s() equivalent in 3.7 and 5.0 (%s)" % (fn, path))
 
         table = WishTable(src(ref, cfg["objtable"]), label)
         objs = table.objects()

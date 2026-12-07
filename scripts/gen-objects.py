@@ -670,12 +670,12 @@ def main():
     head = git_head()
     raw = {k: read_source(ref, path) for k, (ref, path) in SOURCES.items()}
 
-    # 3.7 and 5.0 tables are expected to be identical apart from comments
-    def decomment(t):
-        return re.sub(r"\s+", " ", strip_comments(t))
-
-    same = decomment(raw["3.7"]) == decomment(raw["5.0"])
-    print("3.7 vs 5.0 object table identical (comments ignored): %s" % same)
+    # 3.7 and 5.0 are expected to parse to identical object data.  Compared
+    # parsed, not as text: 5.0 changed the debug-only DUMP_ENUMS macro in
+    # objects.h, which never reaches the table.
+    same = (Table(raw["3.7"], "3.7").objects()
+            == Table(raw["5.0"], "5.0").objects())
+    print("3.7 vs 5.0 object table data identical: %s" % same)
     if not same:
         print("  WARNING: tables differ; 3.7-5.0 dataset is built from 5.0")
 

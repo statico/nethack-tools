@@ -8,7 +8,7 @@
    rule carries the file:line it was read from.
 
    Line numbers below are NetHack-5.0 @ a8a13be.  3.7's readobjnam() is
-   byte-identical to 5.0's (scripts/gen-wish.py proves that on every run);
+   equivalent to 5.0's (scripts/gen-wish.py proves that on every run);
    3.6's differs and its own line numbers ride along in wish.json's `cites`,
    which is what the page displays.
 
