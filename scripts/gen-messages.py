@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import functools
 import gzip
 import html
 import json
@@ -178,6 +179,7 @@ SIDECAR_COMMITS = {
 HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", re.M)
 
 
+@functools.lru_cache(maxsize=None)
 def _hunks(branch, path):
     diff = subprocess.run(
         ["git", "-C", NETHACK, "diff", "-U0", SIDECAR_COMMITS[branch], BRANCHES[branch],
@@ -186,20 +188,26 @@ def _hunks(branch, path):
     return [(int(a), int(b or 1), int(c), int(d or 1)) for a, b, c, d in HUNK_RE.findall(diff)]
 
 
+@functools.lru_cache(maxsize=None)
+def _old_lines(branch, path):
+    return subprocess.run(
+        ["git", "-C", NETHACK, "show", f"{SIDECAR_COMMITS[branch]}:{path}"],
+        check=True, capture_output=True, text=True, errors="replace",
+    ).stdout.split("\n")
+
+
 def map_line(branch, path, line):
     """Where `line` of `path` at the sidecar commit is now, via git diff hunks. If the line
     itself was edited, look for its old text nearby; None if it is gone."""
     shift = 0
     for old, olen, new, nlen in _hunks(branch, path):
         if olen and old <= line < old + olen:
-            text = subprocess.run(
-                ["git", "-C", NETHACK, "show", f"{SIDECAR_COMMITS[branch]}:{path}"],
-                check=True, capture_output=True, text=True, errors="replace",
-            ).stdout.split("\n")[line - 1].strip()
+            text = _old_lines(branch, path)[line - 1].strip()
             src = source_tree(branch).get(path, [])
             near = [i + 1 for i, t in enumerate(src) if text and t.strip() == text]
             return min(near, key=lambda n: abs(n - (line + shift))) if near else None
-        if old + olen <= line if olen else old < line:
+        # a pure insertion (olen 0) sits after line `old`
+        if (old + olen <= line) if olen else (old < line):
             shift += nlen - olen
     return line + shift
 

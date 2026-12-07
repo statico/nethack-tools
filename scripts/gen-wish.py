@@ -730,9 +730,6 @@ def constants(ref, label):
 def substitutions(ref, sym_to_name, label):
     """The `if (typ && !wizard) switch (typ)` table in readobjnam()."""
     flat = gen.strip_comments(src(ref, "src/objnam.c"))
-    m = re.search(r"handle some objects that are only allowed in wizard mode",
-                  src(ref, "src/objnam.c"))
-    start = flat.index("if (objects[")  # fallback anchor
     m = re.search(r"typ\s*&&\s*!wizard\)\s*\{\s*switch\s*\(\S*typ\)\s*\{",
                   re.sub(r"\s+", " ", flat))
     if not m:
