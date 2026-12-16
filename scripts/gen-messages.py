@@ -45,6 +45,10 @@ NETHACK = os.path.join(ROOT, "NetHack")
 DUMP = os.path.join(ROOT, "dumps", "nethackwiki_current.xml.gz")
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERIFICATION = os.path.join(HERE, "messages-verification.json")
+STANDALONE = os.path.join(HERE, "messages-standalone.json")
+DEPENDENT_RE = re.compile(
+    r"\bas above\b|of the above|\babove\)|already[- ](documented|covered)|is covered|"
+    r"similarly-worded|separately-documented|same cause as|\bthe intrinsic\b|\[http", re.I)
 RAW_OUT = os.path.join(HERE, "messages-raw.json")
 OUT = os.path.join(ROOT, "tools", "data", "messages.json")
 
@@ -328,6 +332,10 @@ def wikitext_to_html(wikitext, page=None):
 
     s = FRAC_RE.sub(frac_sub, s)
     s = s.replace("&minus;", "−").replace("&ndash;", "–").replace("&nbsp;", " ")
+    # content-bearing templates become plain links; dropping them left holes like
+    # "cast the  spell" and "any non-,"
+    s = re.sub(r"\{\{spell of\|([^{}|]+)\}\}", r"[[spellbook of \1|\1]]", s)
+    s = re.sub(r"\{\{monclasssym\|([^{}|]+)\}\}", r"\1", s)
     s = TEMPLATE_RE.sub("", s)  # {{refsrc|...}} and similar cite templates: drop, not shown here
 
     def wikipedia_sub(m):
@@ -495,7 +503,7 @@ def backfill_shared_explanations(entries):
                 pending.append(e)
                 continue
             for p in pending:
-                p["explanation_html"] = e["explanation_html"] + " (same cause as the next listed message.)"
+                p["explanation_html"] = e["explanation_html"]
                 p["explanation_norm"] = norm_text(re.sub(r"<[^>]*>", " ", p["explanation_html"]))
                 p["wiki_links"] = e["wiki_links"]
             pending = []
@@ -602,6 +610,27 @@ def main():
         1 for e in entries if any(i["status"] == "unverified" for i in e["versions"].values())
     )
     print(f"[INFO] {still_unverified} entries still have an unverified branch")
+
+    # The wiki writes many rows relative to the row above ("As above, while
+    # hallucinating") or to a section heading ("You lost the intrinsic"); the
+    # lookup shows each message alone, so those get self-contained rewrites.
+    # "was" pins the text each rewrite replaced: a wiki edit forces a recheck.
+    with open(STANDALONE, encoding="utf-8") as fh:
+        standalone = json.load(fh)
+    by_eid = {e["id"]: e for e in entries}
+    for eid, o in standalone.items():
+        e = by_eid.get(eid)
+        if e is None or e["explanation_html"] != o["was"]:
+            raise SystemExit(f"{STANDALONE}: {eid} changed upstream, recheck its rewrite")
+        e["explanation_html"] = o["html"]
+        e["explanation_norm"] = norm_text(re.sub(r"<[^>]*>", " ", o["html"]))
+        e["wiki_links"] = [
+            {"title": html.unescape(t).replace("_", " "), "label": html.unescape(l)}
+            for t, l in re.findall(r'<a href="https://nethackwiki\.com/wiki/([^"]+)">([^<]+)</a>', o["html"])
+        ]
+    dependent = [e["id"] for e in entries if DEPENDENT_RE.search(e["explanation_html"])]
+    if dependent:
+        raise SystemExit(f"explanations that lean on another row: {dependent}")
 
     doc = {
         "generated_from": {

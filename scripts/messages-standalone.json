@@ -1,0 +1,290 @@
+{
+ "you-feel-001": {
+  "was": "You gained the intrinsic permanently by eating a <a href=\"https://nethackwiki.com/wiki/cat\">cat</a> or <a href=\"https://nethackwiki.com/wiki/dog\">dog</a>, unless you are an <a href=\"https://nethackwiki.com/wiki/orc_(monster_class)\">orc</a> or <a href=\"https://nethackwiki.com/wiki/Caveman\">Caveman</a>.",
+  "html": "You permanently gained the <a href=\"https://nethackwiki.com/wiki/aggravate_monster\">aggravate monster</a> intrinsic by eating a <a href=\"https://nethackwiki.com/wiki/cat\">cat</a> or <a href=\"https://nethackwiki.com/wiki/dog\">dog</a>, unless you are an <a href=\"https://nethackwiki.com/wiki/orc_(monster_class)\">orc</a> or <a href=\"https://nethackwiki.com/wiki/Caveman\">Caveman</a>."
+ },
+ "you-feel-002": {
+  "was": "You lost the intrinsic due to a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attacking you at <a href=\"https://nethackwiki.com/wiki/night\">night</a>.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/aggravate_monster\">aggravate monster</a> intrinsic because a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attacked you at <a href=\"https://nethackwiki.com/wiki/night\">night</a>."
+ },
+ "you-feel-006": {
+  "was": "You lost the intrinsic due to <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/warning\">warning</a> intrinsic because of <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>."
+ },
+ "you-feel-010": {
+  "was": "You lost the intrinsic due to level drain or a gremlin attack.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/poison_resistance\">poison resistance</a> intrinsic because of <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a> or a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack."
+ },
+ "you-feel-013": {
+  "was": "You gained the intrinsic by reaching XL 11 as a Monk, or XL 20 as a Priest.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/fire_resistance\">fire resistance</a> intrinsic by reaching XL 11 as a <a href=\"https://nethackwiki.com/wiki/Monk\">Monk</a>, or XL 20 as a <a href=\"https://nethackwiki.com/wiki/Priest\">Priest</a>."
+ },
+ "you-feel-014": {
+  "was": "You lost the intrinsic due a to a gremlin attack, eating a <a href=\"https://nethackwiki.com/wiki/disenchanter\">disenchanter</a> corpse, or level drain (which adds an exclamation point).",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/fire_resistance\">fire resistance</a> intrinsic because of a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack, eating a <a href=\"https://nethackwiki.com/wiki/disenchanter\">disenchanter</a> corpse, or <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a> (which adds an exclamation point)."
+ },
+ "you-feel-027": {
+  "was": "You gained the intrinsic by reaching XL 13 as a Monk.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/cold_resistance\">cold resistance</a> intrinsic by reaching XL 13 as a <a href=\"https://nethackwiki.com/wiki/Monk\">Monk</a>."
+ },
+ "you-feel-028": {
+  "was": "You lost the intrinsic to a gremlin attack or level drain; the latter will add an exclamation point.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/cold_resistance\">cold resistance</a> intrinsic to a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack or <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>; level drain adds an exclamation point."
+ },
+ "you-feel-036": {
+  "was": "You gained the intrinsic by reaching XL 4 as an <a href=\"https://nethackwiki.com/wiki/elf_(starting_race)\">elf</a>.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/sleep_resistance\">sleep resistance</a> intrinsic by reaching XL 4 as an <a href=\"https://nethackwiki.com/wiki/elf\">elf</a>."
+ },
+ "you-feel-037": {
+  "was": "You lost the intrinsic due to level drain or a gremlin attack; this is not to be confused with the same message from a <a href=\"https://nethackwiki.com/wiki/You_feel#Magic_traps\">magic trap</a>.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/sleep_resistance\">sleep resistance</a> intrinsic because of <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a> or a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack. Do not confuse this with the identical message from a <a href=\"https://nethackwiki.com/wiki/magic_trap\">magic trap</a>, which has no effect."
+ },
+ "you-feel-040": {
+  "was": "You gained the intrinsic by reaching XL 15 as a Monk.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/shock_resistance\">shock resistance</a> intrinsic by reaching XL 15 as a <a href=\"https://nethackwiki.com/wiki/Monk\">Monk</a>."
+ },
+ "you-feel-041": {
+  "was": "You lost the intrinsic due to a gremlin attack or level drain.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/shock_resistance\">shock resistance</a> intrinsic because of a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack or <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>."
+ },
+ "you-feel-048": {
+  "was": "You gained the intrinsic from <a href=\"https://nethackwiki.com/wiki/sitting\">sitting</a> on a <a href=\"https://nethackwiki.com/wiki/throne\">throne</a>.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/see_invisible\">see invisible</a> intrinsic from sitting on a <a href=\"https://nethackwiki.com/wiki/throne\">throne</a>."
+ },
+ "you-feel-049": {
+  "was": "You lost the intrinsic to a gremlin attack.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/see_invisible\">see invisible</a> intrinsic to a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack."
+ },
+ "you-feel-058": {
+  "was": "You lost the intrinsic due to a gremlin attack.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/teleportitis\">teleportitis</a> intrinsic because of a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack."
+ },
+ "you-feel-060": {
+  "was": "You lost the intrinsic through <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/teleport_control\">teleport control</a> intrinsic through <a href=\"https://nethackwiki.com/wiki/level_drain\">level drain</a>."
+ },
+ "you-feel-004": {
+  "was": "As above, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/disintegration_resistance\">disintegration resistance</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of a <a href=\"https://nethackwiki.com/wiki/black_dragon\">black dragon</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-008": {
+  "was": "As above, but you had extrinsic poison resistance from another worn object.",
+  "html": "You gained intrinsic <a href=\"https://nethackwiki.com/wiki/poison_resistance\">poison resistance</a> from eating a <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, but you already had poison resistance from another source, such as a worn item."
+ },
+ "you-feel-012": {
+  "was": "As above, while hallucinating.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/fire_resistance\">fire resistance</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of a <a href=\"https://nethackwiki.com/wiki/fire_giant\">fire giant</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-024": {
+  "was": "As above while <a href=\"https://nethackwiki.com/wiki/blind\">blind</a>.",
+  "html": "You read a <a href=\"https://nethackwiki.com/wiki/scroll_of_fire\">scroll of fire</a> while <a href=\"https://nethackwiki.com/wiki/confused\">confused</a> and <a href=\"https://nethackwiki.com/wiki/blind\">blind</a>, and you have <a href=\"https://nethackwiki.com/wiki/fire_resistance\">fire resistance</a>, so the flames did no harm."
+ },
+ "you-feel-039": {
+  "was": "As above while hallucinating.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/shock_resistance\">shock resistance</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of an <a href=\"https://nethackwiki.com/wiki/electric_eel\">electric eel</a> or <a href=\"https://nethackwiki.com/wiki/storm_giant\">storm giant</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-046": {
+  "was": "As above while blind.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/see_invisible\">see invisible</a> intrinsic by quaffing from a <a href=\"https://nethackwiki.com/wiki/fountain\">fountain</a> while <a href=\"https://nethackwiki.com/wiki/blind\">blind</a>. This also exercises your <a href=\"https://nethackwiki.com/wiki/Wisdom\">Wisdom</a>."
+ },
+ "you-feel-047": {
+  "was": "As above while blind and also invisible.",
+  "html": "You gained the <a href=\"https://nethackwiki.com/wiki/see_invisible\">see invisible</a> intrinsic by quaffing from a <a href=\"https://nethackwiki.com/wiki/fountain\">fountain</a> while <a href=\"https://nethackwiki.com/wiki/blind\">blind</a> and also <a href=\"https://nethackwiki.com/wiki/invisible\">invisible</a>."
+ },
+ "you-feel-050": {
+  "was": "As above while hallucinating.",
+  "html": "You lost the <a href=\"https://nethackwiki.com/wiki/see_invisible\">see invisible</a> intrinsic to a <a href=\"https://nethackwiki.com/wiki/gremlin\">gremlin</a> attack while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-057": {
+  "was": "As above while halluncinating.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/teleportitis\">teleportitis</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of any <a href=\"https://nethackwiki.com/wiki/nymph\">nymph</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-062": {
+  "was": "As above while hallucinating.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/teleport_control\">teleport control</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of a <a href=\"https://nethackwiki.com/wiki/tengu\">tengu</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-064": {
+  "was": "As above while hallucinating.",
+  "html": "You gained <a href=\"https://nethackwiki.com/wiki/telepathy\">telepathy</a> from eating an appropriate <a href=\"https://nethackwiki.com/wiki/corpse\">corpse</a>, e.g. that of a <a href=\"https://nethackwiki.com/wiki/floating_eye\">floating eye</a>, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-068": {
+  "was": "As above, but you have <a href=\"https://nethackwiki.com/wiki/magic_resistance\">magic resistance</a> and are completely unaffected.",
+  "html": "A monster cast a drain-strength spell at you, but your <a href=\"https://nethackwiki.com/wiki/magic_resistance\">magic resistance</a> blocked it completely."
+ },
+ "you-feel-089": {
+  "was": "You were confused from reading a <a href=\"https://nethackwiki.com/wiki/cursed\">cursed</a> <a href=\"https://nethackwiki.com/wiki/scroll_of_confuse_monster\">scroll of confuse monster</a>, or read any such scroll while <a href=\"https://nethackwiki.com/wiki/polymorph\">polymorph</a>ed into any non-@, <a href=\"https://nethackwiki.com/wiki/TDTTOE\">confusing your monster form</a>).",
+  "html": "You were confused from reading a <a href=\"https://nethackwiki.com/wiki/cursed\">cursed</a> <a href=\"https://nethackwiki.com/wiki/scroll_of_confuse_monster\">scroll of confuse monster</a>, or read any such scroll while <a href=\"https://nethackwiki.com/wiki/polymorph\">polymorph</a>ed into any non-@ monster (this <a href=\"https://nethackwiki.com/wiki/TDTTOE\">confuses your monster form</a>)."
+ },
+ "you-feel-091": {
+  "was": "As above while hallucinating.",
+  "html": "You became <a href=\"https://nethackwiki.com/wiki/confused\">confused</a> from eating <a href=\"https://nethackwiki.com/wiki/rotten_food\">rotten food</a> while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-093": {
+  "was": "As above while hallucinating.",
+  "html": "Your <a href=\"https://nethackwiki.com/wiki/confusion\">confusion</a> timed out while you were <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-101": {
+  "was": "As above, but with 11 turns left; you only actually become confused for 2d4 (more) turns when the timeout reaches 8, then 6.",
+  "html": "You have <a href=\"https://nethackwiki.com/wiki/vomiting\">nausea</a> from eating a cursed <a href=\"https://nethackwiki.com/wiki/tin\">tin</a>, a rotten <a href=\"https://nethackwiki.com/wiki/egg\">egg</a>, a <a href=\"https://nethackwiki.com/wiki/tripe_ration\">tripe ration</a> (unless you are an orc or Caveman), or a <a href=\"https://nethackwiki.com/wiki/clove_of_garlic\">clove of garlic</a> while polymorphed into an <a href=\"https://nethackwiki.com/wiki/undead\">undead</a> form, and 11 turns of nausea are left. You only actually become <a href=\"https://nethackwiki.com/wiki/confused\">confused</a> for 2d4 turns when the timeout reaches 8, and again at 6."
+ },
+ "you-feel-105": {
+  "was": "As above while hallucinating.",
+  "html": "You recovered from being <a href=\"https://nethackwiki.com/wiki/stunned\">stunned</a> while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-114": {
+  "was": "As above, but your alignment was at maximum.",
+  "html": "You <a href=\"https://nethackwiki.com/wiki/sacrifice\">sacrifice</a>d a cross-aligned <a href=\"https://nethackwiki.com/wiki/unicorn\">unicorn</a> at a co-aligned altar while your <a href=\"https://nethackwiki.com/wiki/alignment_record\">alignment record</a> was already at its maximum."
+ },
+ "you-feel-116": {
+  "was": "As above, but the altar was cross-aligned.",
+  "html": "You offered the <a href=\"https://nethackwiki.com/wiki/Amulet_of_Yendor\">Amulet of Yendor</a> (or a cheap plastic imitation) on an ordinary altar that is not of your alignment, outside the <a href=\"https://nethackwiki.com/wiki/Astral_Plane\">Astral Plane</a> high altars."
+ },
+ "you-feel-117": {
+  "was": "You were hallucinating in either of the above cases.",
+  "html": "You offered the <a href=\"https://nethackwiki.com/wiki/Amulet_of_Yendor\">Amulet of Yendor</a> (or a cheap plastic imitation) on an ordinary altar, not one of the high altars, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-119": {
+  "was": "As above, but you successfully converted the altar to your alignment.",
+  "html": "You <a href=\"https://nethackwiki.com/wiki/sacrifice\">sacrifice</a>d a corpse at a cross-aligned altar that is not a high altar, and successfully converted the <a href=\"https://nethackwiki.com/wiki/altar\">altar</a> to your alignment."
+ },
+ "you-feel-123": {
+  "was": "As above, but your maximum energy was already 0.",
+  "html": "You stepped on an <a href=\"https://nethackwiki.com/wiki/anti-magic_field\">anti-magic field</a> trap, but your maximum energy was already 0."
+ },
+ "you-feel-125": {
+  "was": "As above, but the resulting damage was at least 1/4 of your HP.",
+  "html": "You stepped on an <a href=\"https://nethackwiki.com/wiki/anti-magic_field\">anti-magic field</a> trap while you have <a href=\"https://nethackwiki.com/wiki/magic_resistance\">magic resistance</a>, and the resulting HP damage was at least 1/4 of your current HP."
+ },
+ "you-feel-126": {
+  "was": "As above, but you were killed by the implosion from HP loss.",
+  "html": "You stepped on an <a href=\"https://nethackwiki.com/wiki/anti-magic_field\">anti-magic field</a> trap while you have <a href=\"https://nethackwiki.com/wiki/magic_resistance\">magic resistance</a>, and the resulting HP damage killed you."
+ },
+ "you-feel-128": {
+  "was": "This is one of six \"odd feeling\" results from stepping on a magic trap, all of which produce different messages with no effect. It is distinct from the message given for losing sleep resistance (see <a href=\"https://nethackwiki.com/wiki/You_feel#Intrinsic_and_extrinsic_feelings\">&quot;Intrinsic and extrinsic feelings&quot;</a> above).",
+  "html": "This is one of six \"odd feeling\" results from stepping on a <a href=\"https://nethackwiki.com/wiki/magic_trap\">magic trap</a>; it has no effect. It is distinct from \"You feel tired!\", which means you lost <a href=\"https://nethackwiki.com/wiki/sleep_resistance\">sleep resistance</a>."
+ },
+ "you-feel-137": {
+  "was": "As above while hallucinating.",
+  "html": "While <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>, you saw a monster dig through a secret corridor, or a secret door on the <a href=\"https://nethackwiki.com/wiki/Rogue_level\">Rogue level</a> was revealed."
+ },
+ "you-feel-139": {
+  "was": "As above while hallucinating.",
+  "html": "While <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>, a monster broke through a <a href=\"https://nethackwiki.com/wiki/door\">door</a>."
+ },
+ "you-feel-147": {
+  "was": "As above, but you are polymorphed into a <a href=\"https://nethackwiki.com/wiki/queen_bee\">queen bee</a>, <a href=\"https://nethackwiki.com/wiki/gnome_king\">gnome king</a>, <a href=\"https://nethackwiki.com/wiki/dwarf_king\">dwarf king</a>, <a href=\"https://nethackwiki.com/wiki/ogre_king\">ogre king</a> or <a href=\"https://nethackwiki.com/wiki/Elvenking\">Elvenking</a>.",
+  "html": "You sat on a <a href=\"https://nethackwiki.com/wiki/throne\">throne</a> and nothing happened, and you are polymorphed into a <a href=\"https://nethackwiki.com/wiki/queen_bee\">queen bee</a>, <a href=\"https://nethackwiki.com/wiki/gnome_king\">gnome king</a>, <a href=\"https://nethackwiki.com/wiki/dwarf_king\">dwarf king</a>, <a href=\"https://nethackwiki.com/wiki/ogre_king\">ogre king</a> or <a href=\"https://nethackwiki.com/wiki/Elvenking\">Elvenking</a>, or you have been crowned."
+ },
+ "you-feel-149": {
+  "was": "As above, but your intelligence was less than 6.",
+  "html": "You put on a <a href=\"https://nethackwiki.com/wiki/dunce_cap\">dunce cap</a> while your <a href=\"https://nethackwiki.com/wiki/Intelligence\">Intelligence</a> was less than 6. The cap curses itself and sets Intelligence and Wisdom to 6."
+ },
+ "you-feel-155": {
+  "was": "As above, while hallucinating.",
+  "html": "You quaffed a <a href=\"https://nethackwiki.com/wiki/potion_of_polymorph\">potion of polymorph</a> while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>."
+ },
+ "you-feel-159": {
+  "was": "As above, but you were of a different alignment and not polymorphed into a demon or undead.",
+  "html": "You drank <a href=\"https://nethackwiki.com/wiki/unholy_water\">unholy water</a> as a neutral character who is not polymorphed into a demon or undead."
+ },
+ "you-feel-161": {
+  "was": "As above, but the scroll was cursed.",
+  "html": "You read a <a href=\"https://nethackwiki.com/wiki/cursed\">cursed</a> <a href=\"https://nethackwiki.com/wiki/scroll_of_charging\">scroll of charging</a> while <a href=\"https://nethackwiki.com/wiki/confused\">confused</a>. Your energy drops to 0."
+ },
+ "you-feel-175": {
+  "was": "As above, but <a href=\"https://nethackwiki.com/wiki/Magicbane\">Magicbane</a> caught and absorbed the curse; it will resist with a 19/20 chance.",
+  "html": "A monster cast a curse-items spell at you, but <a href=\"https://nethackwiki.com/wiki/Magicbane\">Magicbane</a> caught and absorbed the curse; it resists with a 19/20 chance."
+ },
+ "you-hear-008": {
+  "was": "As above, while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>.",
+  "html": "You killed your own pet while <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>. This costs -15 alignment and -1 <a href=\"https://nethackwiki.com/wiki/Luck\">Luck</a>."
+ },
+ "you-hear-037": {
+  "was": "As above, but the number is how many notes matched the pitch <em>and</em> position of notes in the passtune.",
+  "html": "You played notes near the <a href=\"https://nethackwiki.com/wiki/Castle\">Castle</a> drawbridge. The number is how many notes matched both the pitch <em>and</em> the position of notes in the <a href=\"https://nethackwiki.com/wiki/passtune\">passtune</a>."
+ },
+ "you-hear-062": {
+  "was": "As above while you are hallucinating. (These sounds are a reference to the [http://cgi.cs.indiana.edu/~oracle/index.cgi Internet Oracle].)",
+  "html": "The <a href=\"https://nethackwiki.com/wiki/Oracle\">Oracle</a> is on the level and you are <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a>. (These sounds refer to the <a href=\"http://cgi.cs.indiana.edu/~oracle/index.cgi\">Internet Oracle</a>.)"
+ },
+ "you-hear-069": {
+  "was": "As above, while you are hallucinating and wearing a <a href=\"https://nethackwiki.com/wiki/helm\">helm</a>.",
+  "html": "There is a <a href=\"https://nethackwiki.com/wiki/beehive\">beehive</a> on the level, and you are <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a> and wearing a <a href=\"https://nethackwiki.com/wiki/helm\">helm</a>."
+ },
+ "you-hear-070": {
+  "was": "As above, while hallucinating and not wearing a helm.",
+  "html": "There is a <a href=\"https://nethackwiki.com/wiki/beehive\">beehive</a> on the level, and you are <a href=\"https://nethackwiki.com/wiki/hallucinating\">hallucinating</a> and not wearing a <a href=\"https://nethackwiki.com/wiki/helm\">helm</a>."
+ },
+ "you-hear-082": {
+  "was": "As above, but no non-tame monsters were affected.",
+  "html": "You read a <a href=\"https://nethackwiki.com/wiki/scroll_of_scare_monster\">scroll of scare monster</a>, but no non-tame monster you could see was affected."
+ },
+ "you-hear-084": {
+  "was": "As above, but no non-tame monsters were affected.",
+  "html": "You read a <a href=\"https://nethackwiki.com/wiki/scroll_of_scare_monster\">scroll of scare monster</a> while <a href=\"https://nethackwiki.com/wiki/confused\">confused</a> or the scroll was <a href=\"https://nethackwiki.com/wiki/cursed\">cursed</a>, and no non-tame monster you could see was affected."
+ },
+ "you-feel-new-hack_c_2214": {
+  "was": "Occurs when the hero&#x27;s pet dies from a trap the hero triggered while riding/leading it, angering the hero&#x27;s god; the wiki&#x27;s similarly-worded entry omits the word &quot;about&quot; and so does not match this exact string.",
+  "html": "Your pet died in a trap you triggered while riding or leading it, which angers your god."
+ },
+ "you-hear-new-lock_c_1226": {
+  "was": "Heard when a trapped door explodes from a wand/spell of striking or force bolt close enough to the hero that it isn&#x27;t seen; the &quot;distant&quot; variant of this message is already covered but the &quot;nearby&quot; variant is not.",
+  "html": "A trapped door exploded from a wand or spell of striking or force bolt, close by but out of your sight."
+ },
+ "you-hear-new-muse_c_2935": {
+  "was": "When an unseen monster quaffs a potion as food, this sound message is given (the eating counterpart, &quot;You hear chewing.&quot;, is already documented).",
+  "html": "An unseen monster drank a potion."
+ },
+ "you-hear-new-muse_c_964": {
+  "was": "When an unseen monster digs a hole with a wand of digging and falls through it, this message reports the sound; on ordinary room levels the surface is &quot;the floor&quot; rather than the already-documented &quot;the ground&quot; case.",
+  "html": "An unseen monster dug a hole with a wand of digging and fell through it. On ordinary room levels the surface is \"the floor\"; elsewhere it is \"the ground\"."
+ },
+ "you-hear-new-music_c_873": {
+  "was": "When the hero plays notes on an instrument to pick a magic lock and both tumblers and gears are matched in the same attempt, this combined message reports both, unlike the separately-documented tumblers-only and gears-only messages.",
+  "html": "You played notes on an instrument near the Castle drawbridge, and some notes matched the passtune in pitch and position (gears) while others matched only in pitch (tumblers)."
+ },
+ "you-hear-new-trap_c_3331": {
+  "was": "Given when a boulder trap launches a boulder that the hero cannot see roll and the hero is close enough for the near-range wording (the far-range wording &quot;You hear rumbling in the distance.&quot; is already documented).",
+  "html": "A boulder trap launched a boulder that you cannot see, close to you. If it is far away, the message is \"You hear rumbling in the distance.\""
+ },
+ "you-hear-new-trap_c_3525": {
+  "was": "Given when a rolling boulder collides with another boulder at a spot the hero cannot see but can visually confirm the collision site, appending detail about the second boulder either being set in motion or simply struck (the plain &quot;You hear a loud crash!&quot; without this detail is already documented).",
+  "html": "A rolling boulder hit another boulder out of your sight. The message says whether the second boulder started rolling or was only struck."
+ },
+ "you-feel-new-potion_c_172": {
+  "was": "Shown when a partially-cured illness (from food poisoning or sickness) is fully cured, distinct from the already-documented &#x27;somewhat better&#x27; partial-cure message.",
+  "html": "A partly cured illness (food poisoning or sickness) is now fully cured. A partial cure gives \"You feel somewhat better.\" instead."
+ },
+ "you-feel-new-read_c_1503": {
+  "was": "Hallucinatory-flavor variant given when reading a scroll of remove curse while hallucinating and not confused, distinct from the already-documented non-hallucinating &#x27;someone is helping you&#x27; message.",
+  "html": "You read a scroll of remove curse while hallucinating and not confused. Without hallucination the message is \"You feel like someone is helping you.\""
+ },
+ "you-feel-new-read_c_1504": {
+  "was": "Hallucinatory-flavor variant given when reading a scroll of remove curse while both hallucinating and confused, distinct from the already-documented non-hallucinating &#x27;you need some help&#x27; message.",
+  "html": "You read a scroll of remove curse while hallucinating and confused. Without hallucination the message is \"You feel like you need some help.\""
+ },
+ "you-feel-new-read_c_2775": {
+  "was": "Given via udeadinside() when a polymorphed hero self-genocides their own race/role while reading a scroll of genocide; wording is &#x27;condemned&#x27; for undead forms or &#x27;empty&#x27; for golems/vortices, neither of which is covered (only the &#x27;dead&#x27; wording for living forms is documented).",
+  "html": "You read a scroll of genocide while polymorphed and genocided your own race or role. The wording is \"condemned\" if you are undead, \"empty\" if you are a golem or vortex, and \"dead\" otherwise."
+ },
+ "you-feel-new-read_c_2987": {
+  "was": "Given via udeadinside() when a polymorphed hero is genocided out of existence by a scroll of genocide targeting their own kind; wording is &#x27;condemned&#x27; for undead forms or &#x27;empty&#x27; for golems/vortices, neither of which is covered (only the &#x27;dead&#x27; wording for living forms is documented).",
+  "html": "A scroll of genocide genocided the kind of monster you are polymorphed into. The wording is \"condemned\" if you are undead, \"empty\" if you are a golem or vortex, and \"dead\" otherwise."
+ },
+ "you-feel-new-sit_c_724": {
+  "was": "Given when a random intrinsic-loss effect strips the hero&#x27;s intrinsic speed, distinct from the already-documented &#x27;You feel slow!&#x27; (which is the opposite, gaining slowness via a curse).",
+  "html": "A random intrinsic-loss effect removed your intrinsic speed. Do not confuse this with \"You feel slow!\", which means you were slowed by a curse."
+ },
+ "you-hear-new-read_c_1935": {
+  "was": "Given when a scroll of earth is read while the hero is swallowed by a monster, instead of the visible ceiling-rumbling message; distinct from the already-documented &#x27;You hear rumbling in the distance.&#x27;",
+  "html": "You read a scroll of earth while swallowed by a monster, so you only hear the ceiling rumble."
+ },
+ "you-hear-new-sounds_c_122": {
+  "was": "One of the random ambient zoo-room sounds/hallucinations; the source spells the name &#x27;Dolittle&#x27; (single o), which does not literally match the documented &#x27;Doctor Doolittle&#x27; entry.",
+  "html": "One of the random ambient sounds of a zoo while you are hallucinating. The source spells the name \"Dolittle\" with one o."
+ },
+ "you-hear-new-sounds_c_257": {
+  "was": "Ambient vault sound given when there is gold present in an unentered vault room, worded as &#x27;counting gold coins&#x27; rather than the documented &#x27;counting money.&#x27;",
+  "html": "Ambient sound of a vault on the level that contains gold and that you have not entered."
+ }
+}
