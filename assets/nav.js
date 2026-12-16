@@ -31,12 +31,21 @@
         '</a>' +
         '<div class="nav-links">' + links + '</div>' +
         '<div class="nav-spacer"></div>' +
-        '<a class="btn nav-play" href="https://github.com/statico/nethack-tiles-client#readme" rel="noopener" title="Play NetHack with the tiles client">Play</a>' +
+        '<a class="btn nav-play" href="https://github.com/statico/nethack-tiles-client#readme" rel="noopener" title="Play on NAO &amp; Hardfought with the NetHack Tiles Client">' +
+          '<img class="nav-play-icon" src="/assets/tiles-client.png" alt="" width="16" height="16">Play with tiles</a>' +
         '<div class="nav-links">' +
           '<a href="https://github.com/statico/nethack-tools" rel="noopener">Source</a>' +
           '<button type="button" class="theme-btn" id="theme-btn"></button>' +
         '</div>' +
-      '</div></nav>';
+      '</div></nav>' +
+      // Scrolls away under the sticky nav; the Play button stays as the reminder.
+      '<a class="client-banner" href="https://github.com/statico/nethack-tiles-client#readme" rel="noopener">' +
+        '<div class="client-banner-inner">' +
+          '<img src="/assets/tiles-client.png" alt="" width="20" height="20">' +
+          '<span>Try the <strong>NetHack Tiles Client</strong>: play on NAO &amp; Hardfought with tiles instead of ASCII.</span>' +
+          '<span class="client-banner-go">Get it &rarr;</span>' +
+        '</div>' +
+      '</a>';
 
     mountTheme();
   }

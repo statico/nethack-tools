@@ -199,6 +199,29 @@ code, kbd, pre { font-family: var(--mono); }
   padding-block: calc(var(--step) * 1);
 }
 .nav-play:hover { text-decoration: none; }
+.nav-play { display: inline-flex; align-items: center; gap: calc(var(--step) * 1.5); }
+.nav-play-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Tiles client banner — full-width strip under the nav, on every page */
+.client-banner {
+  display: block; text-decoration: none; color: hsl(var(--text-1));
+  background: hsl(var(--surface-2));
+  border-bottom: 1px solid hsl(var(--line));
+  font-size: 12px;
+}
+.client-banner:hover { text-decoration: none; color: hsl(var(--text-0)); }
+.client-banner-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: calc(var(--step) * 2) calc(var(--step) * 6);
+  display: flex; align-items: center; gap: calc(var(--step) * 3);
+}
+.client-banner img { width: 20px; height: 20px; flex-shrink: 0; }
+.client-banner strong { color: hsl(var(--green)); }
+.client-banner-go {
+  margin-left: auto; white-space: nowrap;
+  text-transform: uppercase; letter-spacing: 1.5px; color: hsl(var(--text-2));
+}
+.client-banner:hover .client-banner-go { color: hsl(var(--green)); }
 
 /* Theme switcher — sits in the nav and reads like the links next to it */
 .theme-btn {

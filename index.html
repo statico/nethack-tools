@@ -52,7 +52,8 @@
      card, which would leave the 3-across grid with a ragged second row. */
   .plug { display: block; text-decoration: none; color: inherit; }
   .plug:hover { text-decoration: none; }
-  .plug h2 { color: hsl(var(--green)); }
+  .plug h2 { color: hsl(var(--green)); display: flex; align-items: center; gap: calc(var(--step) * 2); }
+  .plug-icon { width: 20px; height: 20px; }
   .plug .card-bd {
     display: flex; flex-wrap: wrap; align-items: center;
     justify-content: space-between; gap: calc(var(--step) * 4);
@@ -224,7 +225,7 @@
 
   <a class="card card-glow plug" href="https://github.com/statico/nethack-tiles-client" rel="noopener">
     <div class="card-hd">
-      <h2>NetHack Tiles Client</h2>
+      <h2><img class="plug-icon" src="/assets/tiles-client.png" alt="" width="20" height="20">NetHack Tiles Client</h2>
       <span class="badge b-green">Desktop app</span>
     </div>
     <div class="card-bd">
