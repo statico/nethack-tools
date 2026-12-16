@@ -240,6 +240,12 @@ validated like everything else.
 and re-run it. Cards are drawn with ImageMagick's drawing commands rather than SVG, since the
 usual `rsvg` delegate isn't assumed to be installed.
 
+`scripts/stamp-dates.py` writes each page's last-updated date into its `og:updated_time`
+meta tag, its footer and `sitemap.xml`. The date is the newest commit that touches the page
+or the data and engine files it loads, or today if any of them has uncommitted changes.
+Commits that only change the stamps don't count. Run it before committing;
+`--check` exits 1 if any date is stale.
+
 `scripts/gen-messages.py` is the odd one out: locating each message's C source line is
 unbounded reading, not a pattern match, so that half is done by fanned-out agents and checked
 in as `scripts/messages-verification.json` rather than reproduced by the script itself.
