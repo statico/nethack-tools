@@ -32,18 +32,22 @@
         '<div class="nav-links">' + links + '</div>' +
         '<div class="nav-spacer"></div>' +
         '<a class="btn nav-play" href="https://github.com/statico/nethack-tiles-client#readme" rel="noopener" title="Play on NAO &amp; Hardfought with the NetHack Tiles Client">' +
-          '<img class="nav-play-icon" src="/assets/tiles-client.png" alt="" width="16" height="16">Play with tiles</a>' +
+          icon('play', 'icon-fill') + 'Play</a>' +
         '<div class="nav-links">' +
-          '<a href="https://github.com/statico/nethack-tools" rel="noopener">Source</a>' +
+          '<a href="https://github.com/statico/nethack-tools" rel="noopener">GitHub</a>' +
           '<button type="button" class="theme-btn" id="theme-btn"></button>' +
         '</div>' +
       '</div></nav>' +
       // Scrolls away under the sticky nav; the Play button stays as the reminder.
       '<a class="client-banner" href="https://github.com/statico/nethack-tiles-client#readme" rel="noopener">' +
         '<div class="client-banner-inner">' +
-          '<img src="/assets/tiles-client.png" alt="" width="20" height="20">' +
-          '<span>Try the <strong>NetHack Tiles Client</strong>: play on NAO &amp; Hardfought with tiles instead of ASCII.</span>' +
-          '<span class="client-banner-go">Get it &rarr;</span>' +
+          '<img class="client-banner-icon" src="/assets/tiles-client.png" alt="" width="32" height="32">' +
+          '<div class="client-banner-text">' +
+            '<span class="client-banner-title">NetHack Tiles Client</span>' +
+            '<span class="client-banner-sub">Play on nethack.alt.org and hardfought.org with graphical tiles. ' +
+              '<span class="client-banner-os">macOS &middot; Windows &middot; Linux</span></span>' +
+          '</div>' +
+          '<span class="btn client-banner-go">Download ' + icon('arrow-right') + '</span>' +
         '</div>' +
       '</a>';
 
@@ -52,7 +56,7 @@
 
   /* Theme switcher. Cycles system -> light -> dark and shows where it is now;
      the label says what you are looking at, not what the click will do. */
-  var GLYPH = { system: '◐', light: '○', dark: '●' };
+  var GLYPH = { system: 'monitor', light: 'sun', dark: 'moon' };
 
   function mountTheme() {
     var btn = document.getElementById('theme-btn');
@@ -60,8 +64,7 @@
 
     function label() {
       var m = NHTheme.get();
-      btn.innerHTML = '<span class="theme-glyph" aria-hidden="true">' + GLYPH[m] + '</span>' +
-        '<span class="theme-word">' + m + '</span>';
+      btn.innerHTML = icon(GLYPH[m], 'theme-glyph') + '<span class="theme-word">Theme</span>';
       btn.setAttribute('aria-label',
         'Theme: ' + m + (m === 'system' ? ' (following your device)' : '') +
         '. Switch to ' + NHTheme.next() + '.');

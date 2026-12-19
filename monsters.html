@@ -19,10 +19,11 @@
 <meta name="twitter:description" content="Every NetHack monster from the source tables, plus a threat filter that ports rndmonst()'s difficulty window exactly. For 3.6, 3.7 and 5.0.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/monsters.png">
 <meta name="twitter:image:alt" content="Monster Reference &amp; Threat Filter — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-06">
+<meta property="og:updated_time" content="2026-12-19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
 <style>
   /* Page-local only. Colors come from smui.css custom properties. */
   /* .seg is inline-flex, but a .field stretches its children; keep it snug */
@@ -315,7 +316,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-06">Updated 2026-12-06</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
+    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>
@@ -514,7 +515,7 @@
     var reasons = E.rejections(m, idx, pool.conditions);
     var gen = h
       ? 'Can be generated here. Weight ' + h.weight + ' of ' + pool.total +
-        ' &rarr; ' + (h.chance * 100).toFixed(2) + '% of each random monster roll.'
+        ' ' + icon('arrow-right') + ' ' + (h.chance * 100).toFixed(2) + '% of each random monster roll.'
       : 'Cannot be generated here: ' + reasons.map(esc).join('; ') + '.';
 
     function flagList(value, legend) {
@@ -538,7 +539,7 @@
             ((m.g & 0x0010) ? ' <span class="badge b-dim">never leaves a corpse</span>' : '') +
             '</dd>' +
           '<dt>Generation</dt><dd>frequency ' + E.frequency(m) +
-            ', geno mask 0x' + m.g.toString(16) + ' &rarr; ' +
+            ', geno mask 0x' + m.g.toString(16) + ' ' + icon('arrow-right') + ' ' +
             bitsText(m.g, LEG.g) + '</dd>' +
           '<dt>Resists</dt><dd>' + bitsText(m.re, LEG.mr) + '</dd>' +
           '<dt>Conveys</dt><dd>' + bitsText(m.cv, LEG.mr) + '</dd>' +
@@ -733,7 +734,7 @@
         ' names 3.6 has and 3.7 does not: ' + esc(gone.join(', ')) + '.</p>' +
       '<p style="margin-bottom:0"><strong>' + diffChanged.length + ' monsters changed difficulty</strong>: ' +
         diffChanged.map(function (n) {
-          return esc(n) + ' ' + a[n].d + '&rarr;' + b[n].d;
+          return esc(n) + ' ' + a[n].d + icon('arrow-right') + b[n].d;
         }).join(', ') + '.</p>' +
       '<p style="margin-bottom:0">Three monsters — <strong>horned devil</strong>, ' +
         '<strong>erinys</strong> and <strong>barbed devil</strong> — carry ' +

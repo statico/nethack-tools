@@ -19,10 +19,11 @@
 <meta name="twitter:description" content="Reverse NetHack shop prices back to base costs and candidate items, for 3.6, 3.7 and 5.0. Intersect multiple observations to narrow the answer.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/price-id.png">
 <meta name="twitter:image:alt" content="Price ID Calculator — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-06">
+<meta property="og:updated_time" content="2026-12-19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
 <style>
   /* Page-local only. Colors come from smui.css custom properties. */
   .chips { display: flex; flex-wrap: wrap; gap: calc(var(--step) * 1.5); }
@@ -256,7 +257,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-06">Updated 2026-12-06</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
+    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>
@@ -657,7 +658,7 @@
         '" aria-label="Sort by ' + esc(label) + (active ? ', currently ' + direction : '') + '">' +
         esc(label) + (active
           ? ' <span class="sort-arrow" aria-hidden="true">' +
-            (state.sortDir > 0 ? '&#9650;' : '&#9660;') + '</span>'
+            icon(state.sortDir > 0 ? 'chevron-up' : 'chevron-down') + '</span>'
           : '') +
       '</button></th>';
   }
@@ -672,7 +673,7 @@
     if (n > 1) {
       intersectLine = queries.map(function (q, i) {
         return 'Observation ' + (i + 1) + ' (' + perObs[i].length + ')';
-      }).join(' ∩ ') + ' → <strong>' + bases.length + '</strong> base cost' +
+      }).join(' ∩ ') + ' ' + icon('arrow-right') + ' <strong>' + bases.length + '</strong> base cost' +
         (bases.length === 1 ? '' : 's');
     }
 
@@ -797,7 +798,7 @@
       var steps = branches.map(function (b) {
         var ex = E.explain(base, q, b.surcharge);
         return '<div class="deriv-branch">' +
-          '<span class="mid">' + (b.surcharge ? 'with' : 'without') + ' the unidentified adjustment → ' +
+          '<span class="mid">' + (b.surcharge ? 'with' : 'without') + ' the unidentified adjustment ' + icon('arrow-right') + ' ' +
           ex.price + '</span>' +
           ex.steps.map(function (s) { return '<div class="deriv-step">' + esc(s) + '</div>'; }).join('') +
         '</div>';

@@ -159,6 +159,15 @@ code, kbd, pre { font-family: var(--mono); }
 .small { font-size: 12px; }
 .nowrap { white-space: nowrap; }
 
+/* Icons (assets/icons.js, Lucide) ---------------------------------------- */
+
+.icon {
+  width: 1.15em; height: 1.15em; flex-shrink: 0;
+  vertical-align: -0.2em;
+}
+/* Solid glyphs like the play triangle: filled, not outlined */
+.icon-fill { fill: currentColor; }
+
 /* Nav --------------------------------------------------------------------- */
 
 .nav {
@@ -200,28 +209,43 @@ code, kbd, pre { font-family: var(--mono); }
 }
 .nav-play:hover { text-decoration: none; }
 .nav-play { display: inline-flex; align-items: center; gap: calc(var(--step) * 1.5); }
-.nav-play-icon { width: 16px; height: 16px; flex-shrink: 0; }
 
-/* Tiles client banner — full-width strip under the nav, on every page */
+/* Tiles client banner — full-width strip under the nav, on every page.
+   A faint green wash and left rule set it apart from the nav without
+   competing with the page's own cards. */
 .client-banner {
+  --banner-green: color-mix(in srgb, hsl(var(--green)) 60%, hsl(var(--text-0)));
   display: block; text-decoration: none; color: hsl(var(--text-1));
-  background: hsl(var(--surface-2));
+  background: linear-gradient(90deg, hsl(var(--green) / 0.10), hsl(var(--green) / 0.02) 60%), hsl(var(--surface-1));
   border-bottom: 1px solid hsl(var(--line));
-  font-size: 12px;
+  box-shadow: inset 3px 0 0 hsl(var(--green));
 }
-.client-banner:hover { text-decoration: none; color: hsl(var(--text-0)); }
+.client-banner:hover { text-decoration: none; }
 .client-banner-inner {
   max-width: var(--maxw); margin: 0 auto;
-  padding: calc(var(--step) * 2) calc(var(--step) * 6);
-  display: flex; align-items: center; gap: calc(var(--step) * 3);
+  padding: calc(var(--step) * 3) calc(var(--step) * 6);
+  display: flex; align-items: center; gap: calc(var(--step) * 4);
 }
-.client-banner img { width: 20px; height: 20px; flex-shrink: 0; }
-.client-banner strong { color: hsl(var(--green)); }
-.client-banner-go {
-  margin-left: auto; white-space: nowrap;
-  text-transform: uppercase; letter-spacing: 1.5px; color: hsl(var(--text-2));
+/* The icon is 16px pixel art scaled up — keep the pixels crisp */
+.client-banner-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  image-rendering: pixelated;
 }
-.client-banner:hover .client-banner-go { color: hsl(var(--green)); }
+.client-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.client-banner-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  /* Nord green is too pale to read on the light theme; mixing in the text
+     color darkens it there and barely shifts it on dark. */
+  color: var(--banner-green);
+}
+.client-banner-sub { font-size: 12px; color: hsl(var(--text-1)); }
+.client-banner-os { color: hsl(var(--text-2)); white-space: nowrap; }
+.client-banner-go { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
+.client-banner:hover .client-banner-go { color: var(--banner-green); border-color: var(--banner-green); }
+@media (max-width: 640px) {
+  .client-banner-os { display: none; }
+  .client-banner-go { display: none; }
+}
 
 /* Theme switcher — sits in the nav and reads like the links next to it */
 .theme-btn {
@@ -234,7 +258,7 @@ code, kbd, pre { font-family: var(--mono); }
 }
 .theme-btn:hover { color: hsl(var(--text-0)); }
 .theme-btn:focus-visible { outline: 2px solid hsl(var(--frost-2)); outline-offset: 2px; }
-.theme-glyph { color: hsl(var(--frost-2)); font-size: 12px; line-height: 1; }
+.theme-glyph { color: hsl(var(--frost-2)); }
 
 /* Narrow screens: the nav wraps to several lines, and the spacer's auto margin
    would strand the trailing link alone on the last one. Let everything flow. */

@@ -19,10 +19,11 @@
 <meta name="twitter:description" content="Vertical branch map of the NetHack dungeon: level ranges, branch entrances and special-level placement for 3.6, 3.7 and 5.0.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/dungeon.png">
 <meta name="twitter:image:alt" content="Dungeon &amp; Branch Map — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-06">
+<meta property="og:updated_time" content="2026-12-19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
 <style>
   /* Diagram ------------------------------------------------------------- */
   .maps { display: grid; gap: calc(var(--step) * 6); grid-template-columns: minmax(0, 1fr); }
@@ -49,7 +50,8 @@
   }
   button.dgn-title:hover { color: hsl(var(--frost-2)); }
   button.dgn-title[aria-expanded='true'] { color: hsl(var(--frost-2)); }
-  button.dgn-title::before { content: '▸ '; color: hsl(var(--text-2)); }
+  button.dgn-title .icon { color: hsl(var(--text-2)); margin-right: 0.4em; transition: transform 0.12s ease; }
+  button.dgn-title[aria-expanded='true'] .icon { transform: rotate(90deg); }
 
   .map {
     display: grid;
@@ -182,9 +184,9 @@
         actual depth. A bracket spans every level an entrance or special level is allowed to appear on.
       </div>
       <div class="legend dim">
-        <span><b class="g-stair">&darr;</b> down staircase</span>
-        <span><b class="g-stair">&uarr;</b> up staircase</span>
-        <span><b class="g-door">&loz;</b> magic portal</span>
+        <span><b class="g-stair"><i data-icon="arrow-down"></i></b> down staircase</span>
+        <span><b class="g-stair"><i data-icon="arrow-up"></i></b> up staircase</span>
+        <span><b class="g-door"><i data-icon="diamond"></i></b> magic portal</span>
         <span><b class="g-prize">&bull;</b> special level</span>
         <span><b class="g-hero">&bull;</b> level you arrive on</span>
         <span><b class="dim">&#9474;</b> range it can generate in</span>
@@ -303,7 +305,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-06">Updated 2026-12-06</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; <span class="dim" id="gen"></span></span>
+    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; <span class="dim" id="gen"></span></span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>
@@ -335,11 +337,11 @@
     });
   }
 
-  function wikiLink(page, text) {
+  function wikiLink(page, text, external) {
     if (!page) return esc(text);
     var url = WIKI + encodeURI(String(page).replace(/ /g, '_'));
     return '<a class="wiki" href="' + esc(url) + '" target="_blank" rel="noopener">' +
-           esc(text) + '</a>';
+           esc(text) + (external ? ' ' + icon('external-link') : '') + '</a>';
   }
 
   function ver() { return state.data.versions[state.version]; }
@@ -366,10 +368,10 @@
     return null;
   }
 
-  // ↓ / ↑ for staircases, ◊ for a magic portal.
+  // arrows for staircases, a diamond for a magic portal.
   function branchIcon(br) {
-    if (br.branchtype === 'portal') return '&loz;';
-    return br.direction === 'up' ? '&uarr;' : '&darr;';
+    if (br.branchtype === 'portal') return icon('diamond');
+    return icon(br.direction === 'up' ? 'arrow-up' : 'arrow-down');
   }
 
   function flagBadges(flags) {
@@ -483,7 +485,7 @@
     var head = '<div class="dgn-hd">' +
       '<button type="button" class="dgn-title" data-key="' + esc(key('dungeon', d.name, '')) + '"' +
         ' aria-expanded="' + (state.open === key('dungeon', d.name, '') ? 'true' : 'false') + '"' +
-        ' aria-controls="detail">' + esc(d.display) + '</button>' +
+        ' aria-controls="detail">' + icon('chevron-right') + esc(d.display) + '</button>' +
       '<span class="row" style="gap:calc(var(--step)*2)">' +
         '<span class="badge b-frost">' + esc(d.size_text) + ' levels</span>' +
         alignBadge(d.alignment) + flagBadges(d.flags) +
@@ -585,7 +587,7 @@
               row('Proto file', d.protofile ? '<code>' + esc(d.protofile) + '</code>' : null) +
               row('Filler level', d.lvlfill ? '<code>' + esc(d.lvlfill) + '.lua</code>' : null) +
               row('Themed rooms', d.themerooms ? '<code>' + esc(d.themerooms) + '</code>' : null) +
-              row('Wiki', d.page ? wikiLink(d.page, d.page + ' ↗') : null) +
+              row('Wiki', d.page ? wikiLink(d.page, d.page, true) : null) +
             '</dl>' +
             notesFor(d.name) +
             branchTable(d) +
@@ -626,7 +628,7 @@
           row('Flags', lv.flags.length ? flagBadges(lv.flags) : '<span class="dim">none</span>') +
           row('Bones tag', lv.bonetag ? '<code>' + esc(lv.bonetag) + '</code>' :
               '<span class="dim">none &mdash; no bones files here</span>') +
-          row('Wiki', lv.page ? wikiLink(lv.page, lv.page + ' ↗') : null) +
+          row('Wiki', lv.page ? wikiLink(lv.page, lv.page, true) : null) +
         '</dl>' +
         (notes.length ? '<div class="note" style="margin-top:calc(var(--step)*4)">' +
                         esc(notes.join(' ')) + '</div>' : '')
@@ -654,7 +656,7 @@
                 '<span class="dim">' + esc(tgt.size_text) + ' levels; you arrive on ' +
                 esc(tgt.entry_text) + '</span>'
               : null) +
-          row('Wiki', tgt && tgt.page ? wikiLink(tgt.page, tgt.page + ' ↗') : null) +
+          row('Wiki', tgt && tgt.page ? wikiLink(tgt.page, tgt.page, true) : null) +
         '</dl>'
     };
   }
@@ -751,11 +753,11 @@
 
   function diffTable(label, items) {
     if (!items.length) {
-      return '<div class="stack"><div class="label">' + esc(label) + '</div>' +
+      return '<div class="stack"><div class="label">' + label + '</div>' +
              '<div class="note"><b>No differences.</b> The dungeon file is byte-for-byte the same ' +
              'apart from its version header comment.</div></div>';
     }
-    return '<div class="stack"><div class="label">' + esc(label) + ' &mdash; ' + items.length +
+    return '<div class="stack"><div class="label">' + label + ' &mdash; ' + items.length +
       ' change' + (items.length === 1 ? '' : 's') + '</div>' +
       '<div class="tbl-scroll"><table class="tbl">' +
       '<thead><tr><th>What</th><th>Before</th><th>After</th></tr></thead><tbody>' +
@@ -776,7 +778,7 @@
     var out = [];
     for (var i = 0; i < order.length - 1; i++) {
       var k = order[i] + '->' + order[i + 1];
-      out.push(diffTable(order[i] + ' → ' + order[i + 1], state.data.diffs[k] || []));
+      out.push(diffTable(esc(order[i]) + ' ' + icon('arrow-right') + ' ' + esc(order[i + 1]), state.data.diffs[k] || []));
     }
     elDiffs.innerHTML = out.join('');
   }

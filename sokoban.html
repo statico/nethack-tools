@@ -19,10 +19,11 @@
 <meta name="twitter:description" content="All eight NetHack Sokoban levels with colorized ASCII maps, flip toggles for 3.7/5.0, notes and walkthrough videos.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/sokoban.png">
 <meta name="twitter:image:alt" content="Sokoban Helper — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-06">
+<meta property="og:updated_time" content="2026-12-19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
 <style>
   /* Level grid ---------------------------------------------------------- */
   .lvl-grid { grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); }
@@ -94,9 +95,10 @@
     width: 54px; height: 38px; display: grid; place-items: center;
     background: hsl(var(--surface-0) / 0.86);
     border: 1px solid hsl(var(--frost-2));
-    color: hsl(var(--frost-2)); font-size: 15px;
+    color: hsl(var(--frost-2));
     transition: background 0.12s ease, color 0.12s ease;
   }
+  .yt-play .icon { width: 18px; height: 18px; }
   .yt-facade:hover .yt-play { background: hsl(var(--frost-2)); color: hsl(var(--surface-0)); }
   .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
@@ -243,7 +245,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-06">Updated 2026-12-06</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; <span class="dim" id="gen"></span></span>
+    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; <span class="dim" id="gen"></span></span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>
@@ -286,9 +288,9 @@
 
   function wikiUrl(page) { return WIKI + encodeURI(String(page).replace(/ /g, '_')); }
 
-  function wikiLink(page, text) {
+  function wikiLink(page, text, external) {
     return '<a class="wiki" href="' + esc(wikiUrl(page)) + '" target="_blank" rel="noopener">' +
-           esc(text || page) + '</a>';
+           esc(text || page) + (external ? ' ' + icon('external-link') : '') + '</a>';
   }
 
   function count(map, ch) {
@@ -441,7 +443,7 @@
         '<button type="button" class="yt-facade" id="ytPlay">' +
           '<img src="https://img.youtube.com/vi/' + esc(id) + '/hqdefault.jpg" alt="" loading="lazy" ' +
                'width="480" height="360">' +
-          '<span class="yt-play" aria-hidden="true">&#9654;</span>' +
+          '<span class="yt-play" aria-hidden="true">' + icon('play', 'icon-fill') + '</span>' +
           '<span class="sr-only">Play walkthrough video for Sokoban Level ' + esc(lvl.id) + '</span>' +
         '</button>' +
       '</div>' +
@@ -449,7 +451,7 @@
         '<button type="button" class="btn btn-danger" id="ytStop" hidden>Stop video</button>' +
         mirrorToggleHtml() +
         '<a class="small" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">' +
-          'Watch on youtube.com &#8599;</a>' +
+          'Watch on youtube.com ' + icon('external-link') + '</a>' +
       '</div>' +
       '<p class="small dim" style="margin-top:calc(var(--step)*2)">' +
         (lvl.video_title ? '&ldquo;' + esc(lvl.video_title) + '&rdquo; by ' : 'Video by ') +
@@ -524,7 +526,7 @@
               '<div class="label" style="margin-bottom:calc(var(--step)*2)">Walkthrough</div>' +
               '<div id="ytZone">' + ytHtml(lvl) + '</div>' +
             '</div>' +
-            '<div>' + wikiLink(lvl.wiki_page, lvl.wiki_page + ' on NetHackWiki ↗') + '</div>' +
+            '<div>' + wikiLink(lvl.wiki_page, lvl.wiki_page + ' on NetHackWiki', true) + '</div>' +
           '</div>' +
         '</div>' +
       '</div>';

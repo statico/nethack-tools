@@ -9,7 +9,7 @@ a change; `--check` exits 1 instead of writing if anything is stale.
 import datetime, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED = {"assets/nav.js", "assets/theme.js"}
+SHARED = {"assets/nav.js", "assets/theme.js", "assets/icons.js"}
 
 
 def git(*args):

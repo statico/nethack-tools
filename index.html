@@ -22,10 +22,11 @@
 <meta name="twitter:description" content="Price ID calculator, Sokoban helper, message lookup, and ascension checklist for NetHack 3.6, 3.7 and 5.0.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/index.png">
 <meta name="twitter:image:alt" content="statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-16">
+<meta property="og:updated_time" content="2026-12-19">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
 <style>
   .masthead { padding: calc(var(--step) * 10) 0 calc(var(--step) * 6); }
   .masthead .hero .tick { color: hsl(var(--frost-2)); }
@@ -54,7 +55,7 @@
   .plug { display: block; text-decoration: none; color: inherit; }
   .plug:hover { text-decoration: none; }
   .plug h2 { color: hsl(var(--green)); display: flex; align-items: center; gap: calc(var(--step) * 2); }
-  .plug-icon { width: 20px; height: 20px; }
+  .plug-icon { width: 20px; height: 20px; image-rendering: pixelated; }
   .plug .card-bd {
     display: flex; flex-wrap: wrap; align-items: center;
     justify-content: space-between; gap: calc(var(--step) * 4);
@@ -106,7 +107,7 @@
           Intersect two observations to narrow the answer, and rank candidates by how
           often they actually generate.
         </p>
-        <span class="go">Open calculator &rarr;</span>
+        <span class="go">Open calculator <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -124,7 +125,7 @@
           Horizontal and vertical flip toggles, so the map matches what you see in 3.7
           and 5.0 — which mirror Sokoban levels at generation.
         </p>
-        <span class="go">Open levels &rarr;</span>
+        <span class="go">Open levels <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -143,7 +144,7 @@
           left to a dice roll &mdash; the <code>rnd(5)</code> test that turns +7 into +0,
           the charge cap, the negative-Luck traps, and the artifact failure odds.
         </p>
-        <span class="go">Open builder &rarr;</span>
+        <span class="go">Open builder <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -162,7 +163,7 @@
           <code>rndmonst()</code> rule &mdash; real generation weights, real
           probabilities. Filter by class, resistance, or attack type.
         </p>
-        <span class="go">Open reference &rarr;</span>
+        <span class="go">Open reference <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -180,7 +181,7 @@
         <p>
           Click any dungeon, branch or special level for its ranges, entry rules and flags.
         </p>
-        <span class="go">Open map &rarr;</span>
+        <span class="go">Open map <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -200,7 +201,7 @@
           <code>file:line</code> when found, and a source sweep that catches 5.0 messages the wiki
           never documented.
         </p>
-        <span class="go">Open lookup &rarr;</span>
+        <span class="go">Open lookup <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -218,7 +219,7 @@
         <p>
           Saves to your browser. Nothing is uploaded anywhere. Export and import as JSON.
         </p>
-        <span class="go">Open checklist &rarr;</span>
+        <span class="go">Open checklist <i data-icon="arrow-right"></i></span>
       </div>
     </a>
 
@@ -236,7 +237,7 @@
         public servers over SSH and draws the game with a tileset instead of ASCII. Same
         server, same game, same scoreboard &mdash; it just isn&#39;t a terminal.
       </p>
-      <span class="go">Get the client &rarr;</span>
+      <span class="go">Get the client <i data-icon="arrow-right"></i></span>
     </div>
   </a>
 
@@ -294,7 +295,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-16">Updated 2026-12-16</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
+    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>
