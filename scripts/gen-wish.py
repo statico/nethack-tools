@@ -779,6 +779,10 @@ def main():
             equivalent = (
                 ("&pseudoobj[pseudo_failedwish]", "&hands_obj"),
                 ("u.uconduct.failed_wishes++;", ""),   # conduct counter only
+                # 5.0.1 bug fix: "zombifying" corpses of monsters with no
+                # zombie form no longer get a zombify timer; not modeled here
+                ("zombie_form(&mons[d.mntmp]) != NON_PM",
+                 "zombie_form(&mons[d.mntmp])"),
                 ("candle_max_burn_time(otmp)",
                  "20L * (long) objects[otmp->otyp].oc_cost"),
             )

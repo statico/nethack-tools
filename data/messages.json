@@ -1,9 +1,9 @@
 {
   "generated_from": {
     "repo_commit_3_7": "b63ec1faa7ed7589c5d3f2dc19c154ab6e13f800",
-    "repo_commit_5_0": "0a7b30fb3a6f364efab2445569d404336983da03",
+    "repo_commit_5_0": "02436d490bd3a7da86e2ef32ae2b747f55933469",
     "dump": "nethackwiki_current.xml.gz",
-    "generated": "2026-12-06"
+    "generated": "2026-12-23"
   },
   "entries": [
     {
@@ -1739,7 +1739,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 819,
+          "line": 826,
           "literal": "You_feel(\"rather itchy under %s.\", yname(uarmc));"
         }
       }
@@ -2647,7 +2647,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 475,
+          "line": 483,
           "literal": "You(\"suddenly feel weaker!\");"
         }
       }
@@ -2682,7 +2682,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 471,
+          "line": 479,
           "literal": "You_feel(\"momentarily weakened.\");"
         }
       }
@@ -3344,7 +3344,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 2035,
+          "line": 2042,
           "literal": "You_feel(\"somewhat dizzy.\");"
         }
       }
@@ -4038,7 +4038,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 4289,
+          "line": 4291,
           "literal": "like a hypocrite."
         }
       }
@@ -4207,7 +4207,7 @@
         "5.0": {
           "status": "present",
           "file": "src/shk.c",
-          "line": 5068,
+          "line": 5076,
           "literal": "like a common thief."
         }
       }
@@ -4990,7 +4990,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1568,
+          "line": 1572,
           "literal": "You(\"briefly feel %s.\", Hallucination ? \"oriented\" : \"centered\");"
         }
       }
@@ -5020,7 +5020,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1568,
+          "line": 1572,
           "literal": "You(\"briefly feel %s.\", Hallucination ? \"oriented\" : \"centered\");"
         }
       }
@@ -5050,7 +5050,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1570,
+          "line": 1574,
           "literal": "You_feel(\"%sdisoriented.\", Confusion ? \"even more \" : \"\");"
         }
       }
@@ -5080,7 +5080,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1570,
+          "line": 1574,
           "literal": "You_feel(\"%sdisoriented.\", Confusion ? \"even more \" : \"\");"
         }
       }
@@ -5257,7 +5257,7 @@
         "5.0": {
           "status": "present",
           "file": "src/shk.c",
-          "line": 4871,
+          "line": 4879,
           "literal": "You_feel(\"more claustrophobic than before.\");"
         }
       }
@@ -5609,7 +5609,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1148,
+          "line": 1155,
           "literal": "You_feel(\"completely healed.\");"
         }
       }
@@ -5643,7 +5643,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1232,
+          "line": 1239,
           "literal": "You_feel(\"lackluster.\");"
         }
       }
@@ -5677,7 +5677,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 946,
+          "line": 953,
           "literal": "You_feel(\"lonely.\");"
         }
       }
@@ -5745,7 +5745,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1324,
+          "line": 1331,
           "literal": "You_feel(\"a little %s.\", Hallucination ? \"normal\" : \"strange\");"
         }
       }
@@ -5783,7 +5783,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1324,
+          "line": 1331,
           "literal": "You_feel(\"a little %s.\", Hallucination ? \"normal\" : \"strange\");"
         }
       }
@@ -5817,7 +5817,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 2060,
+          "line": 2067,
           "literal": "You_feel(\"rather tired.\");"
         }
       }
@@ -5860,7 +5860,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 750,
+          "line": 757,
           "literal": "full of awe."
         }
       }
@@ -5890,7 +5890,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 742,
+          "line": 749,
           "literal": "quite proud of yourself."
         }
       }
@@ -5925,7 +5925,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 764,
+          "line": 771,
           "literal": "full of dread."
         }
       }
@@ -6165,7 +6165,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 827,
+          "line": 835,
           "literal": "that monsters are aware of your presence."
         }
       }
@@ -6194,7 +6194,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 2641,
+          "line": 2666,
           "literal": "aggravated at %s."
         }
       }
@@ -6404,7 +6404,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 832,
+          "line": 840,
           "literal": "as if you need some help."
         }
       }
@@ -6535,7 +6535,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1123,
+          "line": 1130,
           "literal": "better."
         }
       }
@@ -6569,7 +6569,7 @@
         "5.0": {
           "status": "present",
           "file": "src/potion.c",
-          "line": 1132,
+          "line": 1139,
           "literal": "much better."
         }
       }
@@ -7274,7 +7274,7 @@
         "5.0": {
           "status": "present",
           "file": "src/do.c",
-          "line": 2177,
+          "line": 2183,
           "literal": "You_feel(\"squirming in your backpack!\");"
         }
       }
@@ -7312,7 +7312,7 @@
         "5.0": {
           "status": "present",
           "file": "src/do.c",
-          "line": 2306,
+          "line": 2312,
           "literal": "You_feel(\"%sless hassled.\", is_rider(mptr) ? \"much \" : \"\");"
         }
       }
@@ -7410,7 +7410,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 3904,
+          "line": 3906,
           "literal": "You_feel(\"besieged.\");"
         }
       }
@@ -7580,7 +7580,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 179,
+          "line": 180,
           "literal": "a %s zap."
         }
       }
@@ -7613,7 +7613,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 300,
+          "line": 301,
           "literal": "a chugging sound."
         }
       }
@@ -7683,7 +7683,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 3724,
+          "line": 3726,
           "literal": "the rumble of distant thunder..."
         }
       }
@@ -7721,7 +7721,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 3727,
+          "line": 3729,
           "literal": "the studio audience applaud!"
         }
       }
@@ -7795,7 +7795,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 1637,
+          "line": 1639,
           "literal": "a slurping sound."
         }
       }
@@ -7829,7 +7829,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 1520,
+          "line": 1522,
           "literal": "a crunching sound."
         }
       }
@@ -7901,7 +7901,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 964,
+          "line": 989,
           "literal": "%s crash through the %s."
         }
       }
@@ -7935,7 +7935,7 @@
         "5.0": {
           "status": "present",
           "file": "src/monmove.c",
-          "line": 1589,
+          "line": 1590,
           "literal": "a door open."
         }
       }
@@ -7964,7 +7964,7 @@
         "5.0": {
           "status": "present",
           "file": "src/monmove.c",
-          "line": 1614,
+          "line": 1615,
           "literal": "a door crash open."
         }
       }
@@ -8010,7 +8010,7 @@
         "5.0": {
           "status": "present",
           "file": "src/monmove.c",
-          "line": 1572,
+          "line": 1573,
           "literal": "a door unlock and open."
         }
       }
@@ -8073,7 +8073,7 @@
         "5.0": {
           "status": "present",
           "file": "src/lock.c",
-          "line": 1249,
+          "line": 1264,
           "literal": "a crashing sound."
         }
       }
@@ -8191,7 +8191,7 @@
         "5.0": {
           "status": "present",
           "file": "src/worn.c",
-          "line": 1239,
+          "line": 1240,
           "literal": "a thud."
         }
       }
@@ -8229,7 +8229,7 @@
         "5.0": {
           "status": "present",
           "file": "src/worn.c",
-          "line": 1283,
+          "line": 1284,
           "literal": "a clank."
         }
       }
@@ -8258,7 +8258,7 @@
         "5.0": {
           "status": "present",
           "file": "src/worn.c",
-          "line": 1199,
+          "line": 1200,
           "literal": "a cracking sound."
         }
       }
@@ -8296,7 +8296,7 @@
         "5.0": {
           "status": "present",
           "file": "src/worn.c",
-          "line": 1217,
+          "line": 1218,
           "literal": "a ripping sound."
         }
       }
@@ -8338,7 +8338,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 2935,
+          "line": 2960,
           "literal": "You_hear(\"%s.\", (obj->oclass == POTION_CLASS) ? \"drinking\" : \"chewing\");"
         }
       }
@@ -8440,7 +8440,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mkobj.c",
-          "line": 3878,
+          "line": 3882,
           "literal": "a faint sloshing sound."
         }
       }
@@ -10238,7 +10238,7 @@
         "5.0": {
           "status": "present",
           "file": "src/apply.c",
-          "line": 2714,
+          "line": 2728,
           "literal": "something shatter."
         }
       }
@@ -10772,7 +10772,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 845,
+          "line": 870,
           "literal": "You_hear(\"a bugle playing reveille!\");"
         }
       }
@@ -10957,7 +10957,7 @@
         "5.0": {
           "status": "present",
           "file": "src/apply.c",
-          "line": 2454,
+          "line": 2468,
           "literal": "You_feel(\"%s %s from your pack!\", something, locomotion(mtmp->data, \"drop\"));"
         }
       },
@@ -10984,7 +10984,7 @@
         "5.0": {
           "status": "present",
           "file": "src/apply.c",
-          "line": 2714,
+          "line": 2728,
           "literal": "You_feel(\"something shatter.\");"
         }
       },
@@ -11011,7 +11011,7 @@
         "5.0": {
           "status": "present",
           "file": "src/apply.c",
-          "line": 4495,
+          "line": 4509,
           "literal": "You_feel(\"the pages tremble.\");"
         }
       },
@@ -11521,7 +11521,7 @@
         "5.0": {
           "status": "present",
           "file": "src/detect.c",
-          "line": 1881,
+          "line": 1887,
           "literal": "You_feel(\"%sless paranoid.\", found.num_kept_invis ? \"somewhat \" : \"\");"
         }
       },
@@ -11548,7 +11548,7 @@
         "5.0": {
           "status": "present",
           "file": "src/detect.c",
-          "line": 2005,
+          "line": 2011,
           "literal": "You_feel(\"an unseen monster!\");"
         }
       },
@@ -11764,7 +11764,7 @@
         "5.0": {
           "status": "present",
           "file": "src/do.c",
-          "line": 2306,
+          "line": 2312,
           "literal": "You_feel(\"%sless hassled.\", is_rider(mptr) ? \"much \" : \"\");"
         }
       },
@@ -12034,7 +12034,7 @@
         "5.0": {
           "status": "present",
           "file": "src/files.c",
-          "line": 3522,
+          "line": 3534,
           "literal": "You_feel(\"too overwhelmed to continue!\");"
         }
       },
@@ -12196,7 +12196,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 510,
+          "line": 518,
           "literal": "You feel momentarily disoriented."
         }
       },
@@ -12223,7 +12223,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 776,
+          "line": 784,
           "literal": "You feel momentarily dizzy."
         }
       },
@@ -12250,7 +12250,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 785,
+          "line": 793,
           "literal": "You feel trippy!/You feel trippier!"
         }
       },
@@ -12277,7 +12277,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 787,
+          "line": 795,
           "literal": "You feel more confused!"
         }
       },
@@ -12574,7 +12574,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 2641,
+          "line": 2666,
           "literal": "You feel aggravated at <monster>."
         }
       },
@@ -13033,7 +13033,7 @@
         "5.0": {
           "status": "present",
           "file": "src/priest.c",
-          "line": 509,
+          "line": 511,
           "literal": "You feel like you are being watched."
         }
       },
@@ -13438,7 +13438,7 @@
         "5.0": {
           "status": "present",
           "file": "src/spell.c",
-          "line": 1301,
+          "line": 1305,
           "literal": "You_feel(\"the amulet draining your energy away.\");"
         }
       },
@@ -13546,7 +13546,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1489,
+          "line": 1493,
           "literal": "stunmsg = !Stunned ? \"You feel slightly dizzy.\" : \"You feel dizzier.\";"
         }
       },
@@ -13573,7 +13573,7 @@
         "5.0": {
           "status": "present",
           "file": "src/teleport.c",
-          "line": 1490,
+          "line": 1494,
           "literal": "stunmsg = !Stunned ? \"You feel slightly dizzy.\" : \"You feel dizzier.\";"
         }
       },
@@ -13762,7 +13762,7 @@
         "5.0": {
           "status": "present",
           "file": "src/trap.c",
-          "line": 6459,
+          "line": 6463,
           "literal": "You_feel(\"a needle prick your %s.\", body_part(bodypart));"
         }
       },
@@ -14032,7 +14032,7 @@
         "5.0": {
           "status": "present",
           "file": "src/apply.c",
-          "line": 4489,
+          "line": 4503,
           "literal": "You_hear(\"the pages make an unpleasant %s sound.\", Hallucination ? \"chuckling\" : \"rustling\");"
         }
       },
@@ -14302,7 +14302,7 @@
         "5.0": {
           "status": "present",
           "file": "src/do.c",
-          "line": 2251,
+          "line": 2257,
           "literal": "You_hear(\"scratching noises.\");"
         }
       },
@@ -14815,7 +14815,7 @@
         "5.0": {
           "status": "present",
           "file": "src/lock.c",
-          "line": 1151,
+          "line": 1166,
           "literal": "You_hear(\"a swoosh.\");"
         }
       },
@@ -14842,7 +14842,7 @@
         "5.0": {
           "status": "present",
           "file": "src/lock.c",
-          "line": 1231,
+          "line": 1246,
           "literal": "You_hear(\"a %s explosion.\", (distu(x, y) > 7 * 7) ? \"distant\" : \"nearby\");"
         }
       },
@@ -14869,7 +14869,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 685,
+          "line": 693,
           "literal": "You hear someone summoning <creatures>."
         }
       },
@@ -14896,7 +14896,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mcastu.c",
-          "line": 696,
+          "line": 704,
           "literal": "You hear someone summoning something, and <creatures> <appear>."
         }
       },
@@ -14977,7 +14977,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 1719,
+          "line": 1721,
           "literal": "You hear a masticating sound."
         }
       },
@@ -15004,7 +15004,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 2972,
+          "line": 2974,
           "literal": "You hear <an explosion/a door being smashed>."
         }
       },
@@ -15031,7 +15031,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 3233,
+          "line": 3235,
           "literal": "You hear an explosion."
         }
       },
@@ -15058,7 +15058,7 @@
         "5.0": {
           "status": "present",
           "file": "src/mon.c",
-          "line": 5842,
+          "line": 5844,
           "literal": "You hear the shrill sound of <a guard's/guards'> whistle(s)."
         }
       },
@@ -15274,7 +15274,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 146,
+          "line": 147,
           "literal": "You hear a zap and an explosion <nearby/in the distance>."
         }
       },
@@ -15301,7 +15301,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 207,
+          "line": 208,
           "literal": "You hear a horn being played <nearby/in the distance>."
         }
       },
@@ -15325,7 +15325,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 281,
+          "line": 282,
           "literal": "You hear <monster> <reading a scroll labeled .../attempting to incant ...>."
         }
       },
@@ -15352,7 +15352,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 2935,
+          "line": 2960,
           "literal": "You hear drinking."
         }
       },
@@ -15379,7 +15379,7 @@
         "5.0": {
           "status": "present",
           "file": "src/muse.c",
-          "line": 964,
+          "line": 989,
           "literal": "You hear something crash through the <surface>."
         }
       },
@@ -15568,7 +15568,7 @@
         "5.0": {
           "status": "present",
           "file": "src/shk.c",
-          "line": 5316,
+          "line": 5324,
           "literal": "You hear an angry voice:"
         }
       },

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-23",
   "version_order": [
     "3.6",
     "3.7",
@@ -2345,7 +2345,7 @@
       "label": "NetHack 5.0",
       "source_file": "dat/dungeon.lua",
       "source_format": "Lua table, read at runtime by src/dungeon.c",
-      "commit": "0a7b30fb3a6f364efab2445569d404336983da03",
+      "commit": "02436d490bd3a7da86e2ef32ae2b747f55933469",
       "dungeons": [
         {
           "name": "The Dungeons of Doom",

@@ -154,11 +154,13 @@ Goals, ascension kit, and a death log, saved to `localStorage`. Nothing is uploa
 
 ## Notes from building this
 
-Things worth recording, verified against `NetHack-5.0` @ `0a7b30fb3`:
+Things worth recording, verified against the `NetHack-5.0.1_Release` tag (data is generated
+from `NetHack-5.0` @ `02436d490`, whose game files match that tag):
 
-- **3.7 and 5.0 have identical object tables.** `include/objects.h` differs between the two
-  branches only in comments and a debug-only `DUMP_ENUMS` macro, so the generators compare
-  the *parsed* tables rather than the text. They share one dataset here, labelled as both.
+- **3.7 and 5.0 have nearly identical object tables.** The parsed tables differ only in
+  three wand probabilities that 5.0.1 changed: stasis 45 → 25, locking and probing 30 → 40
+  (5.0.0 and 3.7 have the old values). They share one dataset here, built from 5.0.1, so
+  Price ID's probability ranking of 150zm wands is slightly off for 3.7 and 5.0.0.
 - **5.0 vs 3.6** adds amulet of guarding, amulet of flying, gold dragon scales and scale
   mail, helm of caution, shields of drain and shock resistance, silver mace, spellbook of
   chain lightning, and wand of stasis; renames `huge chunk of meat` to `enormous meatball`
