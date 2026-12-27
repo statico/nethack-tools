@@ -10,7 +10,7 @@ Player tools for [NetHack](https://www.nethack.org/) 3.6, 3.7 and 5.0.
 Also by me: the [NetHack Tiles Client](https://github.com/statico/nethack-tiles-client), a
 desktop app for macOS, Windows and Linux that logs into nethack.alt.org or hardfought.org
 over SSH and renders the game with tiles instead of ASCII. It's linked from the home page —
-as its own block rather than a seventh card in the tools grid, since it isn't part of this
+as its own block rather than a ninth card in the tools grid, since it isn't part of this
 site and the grid is pinned to three across.
 
 > [!NOTE]
@@ -140,6 +140,17 @@ is shown until you start typing.
   not that the message is missing. Every row shows its status per version rather than a single
   pass/fail.
 
+### [Passtune](https://nethack.statico.io/passtune)
+
+Solve the Castle drawbridge tune from the gears and tumblers you hear.
+
+- **The game's own scoring.** A direct port of the single-pass loop in
+  `do_play_instrument()`, `src/music.c`, which is the same in 3.6, 3.7 and 5.0.
+- **Next-tune suggestion.** Picks the tune that leaves the fewest of the 16,807 possible
+  tunes on average. The first play is chosen from the 52 note patterns up to relabeling; later
+  plays search every tune once the candidate set is small enough. It solves every tune in
+  the test sample in at most 6 plays.
+
 ### [Checklist](https://nethack.statico.io/checklist)
 
 Goals, ascension kit, and a death log, saved to `localStorage`. Nothing is uploaded.
@@ -228,6 +239,7 @@ node scripts/test-prices.mjs       # 44 pricing assertions
 node scripts/test-wish.mjs         # 135 wish-rule assertions
 node scripts/test-monsters.mjs     # 106 monster-table assertions
 node scripts/test-messages.mjs     # message data + search/filter engine assertions
+node scripts/test-passtune.mjs     # passtune scoring + solver assertions
 ```
 
 Every generator refuses to write output if its verification assertions fail. They locate

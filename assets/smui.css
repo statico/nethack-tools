@@ -178,7 +178,7 @@ code, kbd, pre { font-family: var(--mono); }
 .nav-inner {
   max-width: var(--maxw); margin: 0 auto;
   padding: 0 calc(var(--step) * 6);
-  display: flex; align-items: center; gap: calc(var(--step) * 6);
+  display: flex; align-items: center; gap: calc(var(--step) * 5);
   min-height: 46px; flex-wrap: wrap;
 }
 .nav-brand {
@@ -187,7 +187,7 @@ code, kbd, pre { font-family: var(--mono); }
 }
 .nav-brand:hover { text-decoration: none; color: hsl(var(--frost-2)); }
 .nav-brand .tick { color: hsl(var(--frost-2)); }
-.nav-links { display: flex; gap: calc(var(--step) * 5); flex-wrap: wrap; }
+.nav-links { display: flex; gap: calc(var(--step) * 4); flex-wrap: wrap; }
 .nav-links a {
   font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
   color: hsl(var(--text-2)); padding: calc(var(--step) * 3) 0;

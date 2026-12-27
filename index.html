@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Price ID calculator, Sokoban helper, message lookup, and ascension checklist for NetHack 3.6, 3.7 and 5.0.">
 <meta name="twitter:image" content="https://nethack.statico.io/assets/og/index.png">
 <meta name="twitter:image:alt" content="statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
-<meta property="og:updated_time" content="2026-12-19">
+<meta property="og:updated_time" content="2026-12-27">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/smui.css">
 <script src="/assets/theme.js"></script>
@@ -43,14 +43,14 @@
   }
   .tool:hover .go { color: hsl(var(--frost-2)); }
   .ver { display: flex; gap: calc(var(--step) * 2); flex-wrap: wrap; }
-  /* Seven tools, so this is two full rows of three plus a ragged one-card
-     third row rather than letting auto-fit pack four onto the first row.
+  /* Eight tools, so this is two full rows of three plus a two-card third
+     row rather than letting auto-fit pack four onto the first row.
      Steps down to two, then one. */
   .grid.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 800px) { .grid.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 540px) { .grid.tools { grid-template-columns: minmax(0, 1fr); } }
   /* The tiles client isn't one of the tools on this site — it's a separate
-     desktop app — so it gets its own full-width block instead of a seventh
+     desktop app — so it gets its own full-width block instead of a ninth
      card, which would leave the 3-across grid with a ragged second row. */
   .plug { display: block; text-decoration: none; color: inherit; }
   .plug:hover { text-decoration: none; }
@@ -205,6 +205,23 @@
       </div>
     </a>
 
+    <a class="card card-glow tool" href="/passtune">
+      <div class="card-hd">
+        <h2>Passtune Solver</h2>
+        <span class="badge b-dim">Solver</span>
+      </div>
+      <div class="card-bd">
+        <p>
+          Open the Castle drawbridge by music. Enter the gears and tumblers you hear and it
+          tells you the next tune to play, usually solving it in 5 or 6 tries.
+        </p>
+        <p>
+          Scoring is a direct port of the loop in <code>src/music.c</code>, quirks included.
+        </p>
+        <span class="go">Open solver <i data-icon="arrow-right"></i></span>
+      </div>
+    </a>
+
     <a class="card card-glow tool" href="/checklist">
       <div class="card-hd">
         <h2>Checklist</h2>
@@ -295,7 +312,7 @@
   </dl>
 
   <div class="meta-bar">
-    <span><time class="updated" datetime="2026-12-19">Updated 2026-12-19</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
+    <span><time class="updated" datetime="2026-12-27">Updated 2026-12-27</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
     <span class="links">
       <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
     </span>

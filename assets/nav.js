@@ -8,6 +8,7 @@
     { href: '/monsters', label: 'Monsters' },
     { href: '/dungeon', label: 'Dungeon' },
     { href: '/messages', label: 'Messages' },
+    { href: '/passtune', label: 'Tune' },
     { href: '/checklist', label: 'Checklist' },
   ];
 

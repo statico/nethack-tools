@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passtune Solver — statico's NetHack Tools</title>
+<meta name="description" content="Solve the Castle drawbridge passtune in NetHack from the gears and tumblers you hear. Uses the game's own scoring code and suggests the next tune to play.">
+<link rel="canonical" href="https://nethack.statico.io/passtune">
+<meta property="og:title" content="Passtune Solver — statico&#39;s NetHack Tools">
+<meta property="og:description" content="Solve the Castle drawbridge passtune from the gears and tumblers you hear, using the game's own scoring code.">
+<meta property="og:url" content="https://nethack.statico.io/passtune"><meta property="og:type" content="website">
+<meta property="og:site_name" content="statico&#39;s NetHack Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://nethack.statico.io/assets/og/passtune.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Passtune Solver — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Passtune Solver — statico&#39;s NetHack Tools">
+<meta name="twitter:description" content="Solve the Castle drawbridge passtune from the gears and tumblers you hear, using the game's own scoring code.">
+<meta name="twitter:image" content="https://nethack.statico.io/assets/og/passtune.png">
+<meta name="twitter:image:alt" content="Passtune Solver — statico&#x27;s NetHack Tools — social card for https://nethack.statico.io">
+<meta property="og:updated_time" content="2026-12-27">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/smui.css">
+<script src="/assets/theme.js"></script>
+<script src="/assets/icons.js"></script>
+<style>
+  /* Page-local only. Colors come from smui.css custom properties. */
+  .toolbar { display: flex; flex-wrap: wrap; gap: calc(var(--step) * 4); align-items: flex-end; }
+  .toolbar input[type='text'] { width: 9em; font-size: 15px; text-transform: uppercase; letter-spacing: 3px; }
+  .toolbar input[type='number'] { width: 5em; }
+  .tune { font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 3px; color: hsl(var(--text-0)); }
+  .next { font-family: 'JetBrains Mono', monospace; font-size: 32px; letter-spacing: 8px; color: hsl(var(--frost-2)); }
+  .cands { display: flex; flex-wrap: wrap; gap: 4px calc(var(--step) * 3); }
+  table.tbl td { vertical-align: middle; }
+  table.tbl td:last-child { text-align: right; }
+</style>
+</head><body>
+<div id="nav"></div>
+
+<main class="wrap page stack">
+
+  <header class="stack">
+    <div class="row">
+      <h1>Passtune solver</h1>
+      <span class="badge b-frost">3.6 · 3.7 · 5.0</span>
+    </div>
+    <p class="mid" style="max-width:74ch">
+      Open the Castle drawbridge without a wand. Stand next to the drawbridge, apply any
+      instrument except a drum, answer <b>n</b> to &ldquo;Improvise?&rdquo;, play the tune
+      shown here, then enter what you hear. You cannot be stunned, confused or hallucinating,
+      and you hear nothing while deaf.
+    </p>
+  </header>
+
+  <section class="card card-glow">
+    <div class="card-bd stack">
+      <div class="toolbar">
+        <div class="field">
+          <label class="label" for="tune">Tune you played</label>
+          <input type="text" id="tune" maxlength="5" placeholder="ABCDE" autocomplete="off" autofocus>
+        </div>
+        <div class="field">
+          <label class="label" for="gears">Gears turn</label>
+          <input type="number" id="gears" min="0" max="5" value="0">
+        </div>
+        <div class="field">
+          <label class="label" for="tumblers">Tumblers click</label>
+          <input type="number" id="tumblers" min="0" max="5" value="0">
+        </div>
+        <button class="btn" id="add">Add</button>
+        <button class="btn btn-danger" id="reset">Start over</button>
+      </div>
+      <p class="small dim" style="margin:0">
+        A gear is a right note in the right place. A tumbler is a right note in the wrong place.
+        If you heard nothing, enter 0 and 0.
+      </p>
+      <div id="err"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-hd"><h2>Play next</h2><span class="badge b-dim" id="count"></span></div>
+    <div class="card-bd stack" id="out"></div>
+  </section>
+
+  <section class="card" id="hist-card" hidden>
+    <div class="card-hd"><h2>What you heard</h2></div>
+    <div class="card-bd"><div class="tbl-scroll"><table class="tbl" id="hist"></table></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-bd">
+      <p class="small dim" style="margin:0">
+        The tune is 5 random notes from A to G, so there are 16,807 possible tunes. The scoring
+        is a direct port of the gears and tumblers loop in <code>do_play_instrument()</code>,
+        <code>src/music.c</code>, which is the same in 3.6, 3.7 and 5.0. The suggestion is the
+        tune that leaves the fewest possible tunes on average. It usually finds the tune in 5 or
+        6 plays. A good prayer with nothing to fix can also play it for you as
+        &ldquo;a divine music&rdquo;, once you have tried a wrong tune at the drawbridge or
+        heard your god say you must play the right tune (<code>src/pray.c</code> <code>pleased()</code>). Once you have heard 5 gears or
+        the divine music, the game offers &ldquo;Play the passtune?&rdquo; so you never need to
+        type it again. Your entries are saved in this browser.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap credits">
+  <dl>
+    <dt>Game logic</dt>
+    <dd>
+      Ported from <code>src/music.c</code> and <code>src/dungeon.c</code> in the
+      <a href="https://github.com/NetHack/NetHack" rel="noopener">NetHack source</a> by the DevTeam,
+      under the
+      <a href="https://www.nethack.org/common/license.html" rel="noopener">NetHack General Public License</a>.
+    </dd>
+
+    <dt>Design</dt>
+    <dd>
+      Styled after <a href="https://smui.statico.io/" rel="noopener">SMUI</a>, using the
+      <a href="https://www.nordtheme.com/" rel="noopener">Nord</a> palette by Arctic Ice Studio
+      and <a href="https://www.jetbrains.com/lp/mono/" rel="noopener">JetBrains Mono</a>.
+    </dd>
+  </dl>
+
+  <div class="meta-bar">
+    <span><time class="updated" datetime="2026-12-27">Updated 2026-12-27</time> &middot; Built by statico &middot; <code>@statico</code> on Discord &middot; not affiliated with the NetHack DevTeam.</span>
+    <span class="links">
+      <a href="https://github.com/statico/nethack-tools" rel="noopener">Source on GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/nav.js"></script>
+<script src="/assets/passtune-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.PasstuneEngine;
+  var KEY = 'passtune-history';
+  var el = function (id) { return document.getElementById(id); };
+  var history = [];
+  try { history = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { history = []; }
+
+  function save() { localStorage.setItem(KEY, JSON.stringify(history)); }
+
+  function renderHistory() {
+    el('hist-card').hidden = !history.length;
+    el('hist').innerHTML = '<tr><th>Tune</th><th>Gears</th><th>Tumblers</th><th></th></tr>' +
+      history.map(function (h, i) {
+        return '<tr><td class="tune">' + E.name(h.guess) + '</td><td>' + h.gears +
+          '</td><td>' + h.tumblers + '</td><td><button class="btn" data-del="' + i +
+          '">Remove</button></td></tr>';
+      }).join('');
+  }
+
+  function render() {
+    renderHistory();
+    el('out').innerHTML = '<p class="dim">Working&hellip;</p>';
+    // let the browser paint before the search, which can take a second
+    setTimeout(function () {
+      var cands = E.candidates(history);
+      el('count').textContent = cands.length.toLocaleString() + ' possible';
+      if (!cands.length) {
+        el('out').innerHTML = '<div class="note note-red">No tune fits all of these. ' +
+          'One of the entries is wrong. Remove it and try again.</div>';
+        return;
+      }
+      if (cands.length === 1) {
+        el('out').innerHTML = '<div class="next">' + E.name(cands[0]) + '</div>' +
+          '<p>This is the passtune.</p>';
+        return;
+      }
+      var next = E.name(E.suggest(history, cands));
+      var list = cands.length <= 60
+        ? '<div class="cands">' + cands.map(function (c) {
+            return '<span class="tune">' + E.name(c) + '</span>';
+          }).join('') + '</div>'
+        : '';
+      el('out').innerHTML = '<div class="next">' + next + '</div>' + list;
+      el('tune').value = next;
+    }, 20);
+  }
+
+  el('add').addEventListener('click', function () {
+    var g = E.parse(el('tune').value);
+    var gears = +el('gears').value, tumblers = +el('tumblers').value;
+    var err = '';
+    if (g === null) err = 'Enter exactly 5 notes from A to G.';
+    else if (!(gears >= 0 && tumblers >= 0 && gears + tumblers <= 5)) err = 'Gears plus tumblers can be at most 5.';
+    else if (gears === 5) err = 'Five gears means that was the tune.';
+    el('err').innerHTML = err ? '<div class="note note-red">' + err + '</div>' : '';
+    if (err) return;
+    history.push({ guess: g, gears: gears, tumblers: tumblers });
+    el('gears').value = el('tumblers').value = 0;
+    save();
+    render();
+  });
+
+  el('reset').addEventListener('click', function () {
+    history = [];
+    save();
+    render();
+  });
+
+  el('hist').addEventListener('click', function (ev) {
+    var i = ev.target.getAttribute('data-del');
+    if (i === null) return;
+    history.splice(+i, 1);
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body></html>
